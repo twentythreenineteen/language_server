@@ -1,0 +1,4545 @@
+syntax = "proto3";
+
+package exa.language_server_pb;
+
+enum IdeAction {
+  IDE_ACTION_UNSPECIFIED = 0;
+  IDE_ACTION_SAVE = 1;
+  IDE_ACTION_SELECTION_CHANGED = 2;
+  IDE_ACTION_VISIBLE_RANGES_CHANGED = 3;
+  IDE_ACTION_ACTIVE_EDITOR_CHANGED = 4;
+  IDE_ACTION_STARTUP = 5;
+}
+
+enum CodeiumState {
+  CODEIUM_STATE_UNSPECIFIED = 0;
+  CODEIUM_STATE_INACTIVE = 1;
+  CODEIUM_STATE_PROCESSING = 2;
+  CODEIUM_STATE_SUCCESS = 3;
+  CODEIUM_STATE_WARNING = 4;
+  CODEIUM_STATE_ERROR = 5;
+}
+
+enum CompletionPartType {
+  COMPLETION_PART_TYPE_UNSPECIFIED = 0;
+  COMPLETION_PART_TYPE_INLINE = 1;
+  COMPLETION_PART_TYPE_BLOCK = 2;
+  COMPLETION_PART_TYPE_INLINE_MASK = 3;
+}
+
+enum VcsType {
+  VCS_TYPE_UNSPECIFIED = 0;
+  VCS_TYPE_PIPER = 1;
+  VCS_TYPE_FIG = 2;
+  VCS_TYPE_JJ = 3;
+  VCS_TYPE_GIT = 4;
+}
+
+enum UnifiedDiffChangeType {
+  UNIFIED_DIFF_CHANGE_TYPE_UNSPECIFIED = 0;
+  UNIFIED_DIFF_CHANGE_TYPE_INSERT = 1;
+  UNIFIED_DIFF_CHANGE_TYPE_DELETE = 2;
+  UNIFIED_DIFF_CHANGE_TYPE_UNCHANGED = 3;
+}
+
+enum EditorThemeType {
+  EDITOR_THEME_TYPE_UNSPECIFIED = 0;
+  EDITOR_THEME_TYPE_LIGHT = 1;
+  EDITOR_THEME_TYPE_DARK = 2;
+  EDITOR_THEME_TYPE_HIGH_CONTRAST = 3;
+  EDITOR_THEME_TYPE_HIGH_CONTRAST_LIGHT = 4;
+}
+
+enum ClientTrajectoryVerbosity {
+  CLIENT_TRAJECTORY_VERBOSITY_UNSPECIFIED = 0;
+  CLIENT_TRAJECTORY_VERBOSITY_DEBUG = 1;
+  CLIENT_TRAJECTORY_VERBOSITY_PROD_UI = 2;
+  CLIENT_TRAJECTORY_VERBOSITY_FULL = 3;
+}
+
+enum AgentMessageOrigin {
+  AGENT_MESSAGE_ORIGIN_UNSPECIFIED = 0;
+  AGENT_MESSAGE_ORIGIN_IDE = 1;
+  AGENT_MESSAGE_ORIGIN_SDK_EXECUTABLE = 2;
+  AGENT_MESSAGE_ORIGIN_SUBAGENT = 3;
+}
+
+enum MergeStrategy {
+  MERGE_STRATEGY_UNSPECIFIED = 0;
+  MERGE_STRATEGY_OVERWRITE = 1;
+  MERGE_STRATEGY_SAFE_MERGE = 2;
+  MERGE_STRATEGY_MERGE_WITH_CONFLICTS = 3;
+  MERGE_STRATEGY_DISCARD = 4;
+}
+
+enum EndBattleModeErrorType {
+  END_BATTLE_MODE_ERROR_TYPE_UNSPECIFIED = 0;
+  END_BATTLE_MODE_ERROR_TYPE_TRAJECTORY_RUNNING = 1;
+  END_BATTLE_MODE_ERROR_TYPE_MERGE_BACK_FAILED = 2;
+  END_BATTLE_MODE_ERROR_TYPE_OTHER = 3;
+  END_BATTLE_MODE_ERROR_TYPE_SUBAGENTS_RUNNING = 4;
+  END_BATTLE_MODE_ERROR_TYPE_BACKGROUND_TASKS_RUNNING = 5;
+  END_BATTLE_MODE_ERROR_TYPE_ALREADY_ELIMINATED = 6;
+  END_BATTLE_MODE_ERROR_TYPE_ALREADY_ENDED = 7;
+}
+
+enum CodeRevertActionType {
+  CODE_REVERT_ACTION_TYPE_UNSPECIFIED = 0;
+  CODE_REVERT_ACTION_TYPE_MODIFY = 1;
+  CODE_REVERT_ACTION_TYPE_CREATE = 2;
+  CODE_REVERT_ACTION_TYPE_DELETE = 3;
+}
+
+enum CustomizationFileType {
+  CUSTOMIZATION_FILE_TYPE_UNSPECIFIED = 0;
+  CUSTOMIZATION_FILE_TYPE_RULES = 1;
+  CUSTOMIZATION_FILE_TYPE_WORKFLOWS = 2;
+  CUSTOMIZATION_FILE_TYPE_GLOBAL_WORKFLOWS = 3;
+  CUSTOMIZATION_FILE_TYPE_SKILLS = 4;
+  CUSTOMIZATION_FILE_TYPE_GLOBAL_SKILLS = 5;
+  CUSTOMIZATION_FILE_TYPE_AGENT = 6;
+  CUSTOMIZATION_FILE_TYPE_GLOBAL_AGENT = 7;
+  CUSTOMIZATION_FILE_TYPE_PLUGIN = 8;
+  CUSTOMIZATION_FILE_TYPE_GLOBAL_PLUGIN = 9;
+  CUSTOMIZATION_FILE_TYPE_HOOKS = 10;
+  CUSTOMIZATION_FILE_TYPE_MCP = 11;
+}
+
+enum FileType {
+  FILE_TYPE_UNSPECIFIED = 0;
+  FILE_TYPE_FILE = 1;
+  FILE_TYPE_DIRECTORY = 2;
+  FILE_TYPE_SYMLINK = 3;
+}
+
+enum CustomizationPathsOperation {
+  CUSTOMIZATION_PATHS_OPERATION_UNSPECIFIED = 0;
+  CUSTOMIZATION_PATHS_OPERATION_ADD = 1;
+  CUSTOMIZATION_PATHS_OPERATION_REMOVE = 2;
+  CUSTOMIZATION_PATHS_OPERATION_SET = 3;
+}
+
+enum CaseSensitivity {
+  CASE_SENSITIVITY_UNSPECIFIED = 0;
+  CASE_SENSITIVITY_AUTO = 1;
+  CASE_SENSITIVITY_YES = 2;
+  CASE_SENSITIVITY_NO = 3;
+}
+
+enum MatchSource {
+  MATCH_SOURCE_UNSPECIFIED = 0;
+  MATCH_SOURCE_TITLE = 1;
+  MATCH_SOURCE_USER = 2;
+  MATCH_SOURCE_AGENT = 3;
+  MATCH_SOURCE_WORKSPACE = 4;
+}
+
+enum ForkTarget {
+  FORK_TARGET_UNSPECIFIED = 0;
+  FORK_TARGET_CURRENT_WORKSPACE = 1;
+  FORK_TARGET_NEW_WORKTREE = 2;
+  FORK_TARGET_NEW_WORKSPACE = 3;
+}
+
+enum SidecarAction {
+  SIDECAR_ACTION_UNSPECIFIED = 0;
+  SIDECAR_ACTION_DISABLE = 1;
+  SIDECAR_ACTION_ENABLE = 2;
+  SIDECAR_ACTION_DELETE = 3;
+  SIDECAR_ACTION_RESTART = 4;
+  SIDECAR_ACTION_CREATE = 5;
+  SIDECAR_ACTION_SET_PROJECT = 6;
+  SIDECAR_ACTION_UPDATE = 7;
+  SIDECAR_ACTION_SET_ALL_PROJECTS = 8;
+  SIDECAR_ACTION_UPDATE_ARGS = 9;
+  SIDECAR_ACTION_RUN_NOW = 10;
+}
+
+enum CompletionFeedback {
+  COMPLETION_FEEDBACK_UNSPECIFIED = 0;
+  COMPLETION_FEEDBACK_ACCEPTED = 1;
+  COMPLETION_FEEDBACK_REJECTED = 2;
+  COMPLETION_FEEDBACK_HIDDEN = 3;
+}
+
+enum WorkspaceResourceType {
+  WORKSPACE_RESOURCE_TYPE_UNSPECIFIED = 0;
+  WORKSPACE_RESOURCE_TYPE_DOCS = 1;
+  WORKSPACE_RESOURCE_TYPE_SHEETS = 2;
+  WORKSPACE_RESOURCE_TYPE_SLIDES = 3;
+  WORKSPACE_RESOURCE_TYPE_DRIVE = 4;
+}
+
+enum ChangelistReviewState {
+  CHANGELIST_REVIEW_STATE_UNSPECIFIED = 0;
+  CHANGELIST_REVIEW_STATE_PENDING = 1;
+  CHANGELIST_REVIEW_STATE_IN_REVIEW = 2;
+  CHANGELIST_REVIEW_STATE_LGTM = 3;
+  CHANGELIST_REVIEW_STATE_SUBMITTED = 4;
+}
+
+enum SetupChatState {
+  SETUP_CHAT_STATE_UNSPECIFIED = 0;
+  SETUP_CHAT_STATE_CREATING_CLOUD_PROJECT = 1;
+  SETUP_CHAT_STATE_CONFIGURING_CHAT_BOT = 2;
+  SETUP_CHAT_STATE_INSTALLING_TO_CHAT = 3;
+  SETUP_CHAT_STATE_CREATING_DM_SPACE = 4;
+  SETUP_CHAT_STATE_CONFIGURING_CHAT_SECTION = 5;
+  SETUP_CHAT_STATE_MOVING_TO_AGENTS_SECTION = 6;
+  SETUP_CHAT_STATE_CREATING_SIDECAR = 7;
+  SETUP_CHAT_STATE_COMPLETED = 8;
+  SETUP_CHAT_STATE_AUTH_REQUIRED = 9;
+  SETUP_CHAT_STATE_ERROR = 10;
+}
+
+enum CheckoutMode {
+  CHECKOUT_MODE_UNSPECIFIED = 0;
+  CHECKOUT_MODE_EDIT_IN_PLACE = 1;
+}
+
+enum CogSquashMode {
+  COG_SQUASH_MODE_UNSPECIFIED = 0;
+  COG_SQUASH_MODE_PRUNE = 1;
+  COG_SQUASH_MODE_PRUNE_AND_ABANDON_CHANGE = 2;
+}
+
+message GetCapabilitiesRequest {
+}
+
+message GetCapabilitiesResponse {
+  optional bool supports_hook_result_proto_bytes = 1;
+}
+
+message GetServerConfigurationRequest {
+}
+
+message GetServerConfigurationResponse {
+  optional LanguageServerConfig config = 1;
+}
+
+message LanguageServerConfig {
+  optional SidecarConfig sidecars = 1;
+  optional bool dev_mode = 2;
+  optional bool is_google_environment = 3;
+  optional bool standalone = 4;
+  optional bool is_jetski = 5;
+  optional string workspace_id = 6;
+  optional string app_data_dir = 7;
+  optional bool running_in_xbox = 8;
+  optional bool running_in_actor = 9;
+  optional bool use_local_chrome = 10;
+  optional bool antigravity_hub = 11;
+  optional int32 max_num_tracked_workspaces = 12;
+  optional string subclient_type = 13;
+  optional string config_dir = 14;
+}
+
+message SidecarConfig {
+  optional bool enabled = 1;
+  optional bool allow_all = 2;
+  optional bool bypass_user_config = 3;
+  optional bool bypass_project_check = 4;
+  optional bool inherit_global = 5;
+}
+
+message GetLoadCodeAssistRequest {
+  optional bool force_refresh = 1;
+}
+
+message GetLoadCodeAssistResponse {
+  optional google.internal.cloud.code.v1internal.LoadCodeAssistResponse response = 1;
+}
+
+message GetAvailableModelsRequest {
+  optional bool force_refresh = 1;
+}
+
+message GetAvailableModelsResponse {
+  optional google.internal.cloud.code.v1internal.FetchAvailableModelsResponse response = 1;
+}
+
+message RetrieveUserQuotaSummaryRequest {
+  optional google.internal.cloud.code.v1internal.RetrieveUserQuotaSummaryRequest request = 1;
+  optional bool force_refresh = 2;
+}
+
+message RetrieveUserQuotaSummaryResponse {
+  optional google.internal.cloud.code.v1internal.RetrieveUserQuotaSummaryResponse response = 1;
+}
+
+message HandleStreamingCommandRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+  optional exa.codeium_common_pb.Document document = 2;
+  optional exa.codeium_common_pb.EditorOptions editor_options = 3;
+  optional exa.codeium_common_pb.Model requested_model_id = 4;
+  optional uint64 selection_start_line = 6;
+  optional uint64 selection_end_line = 7;
+  optional string command_text = 8;
+  optional exa.codeium_common_pb.CommandRequestSource request_source = 9;
+  optional exa.codeium_common_pb.ContextScope mentioned_scope = 10;
+  optional exa.codeium_common_pb.ActionPointer action_pointer = 11;
+  optional string parent_completion_id = 12;
+  optional exa.diff_action_pb.DiffType diff_type = 13;
+  repeated exa.codeium_common_pb.CodeDiagnostic diagnostics = 14;
+  optional exa.codeium_common_pb.SupercompleteTriggerCondition supercomplete_trigger_condition = 15;
+  optional exa.codeium_common_pb.TerminalCommandData terminal_command_data = 16;
+  optional exa.codeium_common_pb.ExperimentConfig experiment_config = 5;
+  optional bool ignore_supercomplete_debounce = 17;
+  optional string clipboard_entry = 18;
+  repeated exa.codeium_common_pb.IntellisenseSuggestion intellisense_suggestions = 19;
+}
+
+message HandleStreamingCommandResponse {
+  oneof _jump_position {
+    exa.codeium_common_pb.DocumentPosition jump_position = 14;
+  }
+  oneof _closest_changed_line {
+    uint64 closest_changed_line = 11;
+  }
+  optional string completion_id = 1;
+  optional string prompt_id = 2;
+  optional exa.diff_action_pb.UnifiedDiff diff = 3;
+  optional LatencyInfo latency_info = 4;
+  optional uint64 selection_start_line = 5;
+  optional uint64 selection_end_line = 6;
+  optional double score = 7;
+  optional exa.diff_action_pb.CharacterDiff character_diff = 8;
+  optional exa.diff_action_pb.ComboDiff combo_diff = 9;
+  optional exa.codeium_common_pb.SuperCompleteFilterReason filter_reason = 10;
+  optional RequestInfo request_info = 12;
+  optional exa.codeium_common_pb.StopReason stop_reason = 13;
+  optional gemini_coder.Trajectory trajectory = 15;
+  optional string raw_text = 16;
+  optional string trace_id = 17;
+}
+
+message MultilineConfig {
+  optional float threshold = 1;
+}
+
+message GetCompletionsRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+  optional exa.codeium_common_pb.Document document = 2;
+  optional exa.codeium_common_pb.EditorOptions editor_options = 3;
+  repeated exa.codeium_common_pb.Document other_documents = 5;
+  optional exa.codeium_common_pb.MockResponseData mock_response_data = 6;
+  optional bool disable_cache = 8;
+  repeated exa.codeium_common_pb.CodeContextItem oracle_items = 9;
+  optional string model_name = 10;
+  optional exa.codeium_common_pb.Model requested_model_id = 12;
+  optional MultilineConfig multiline_config = 13;
+  optional exa.codeium_common_pb.ExperimentConfig experiment_config = 7;
+}
+
+message GetCompletionsResponse {
+  optional State state = 1;
+  repeated CompletionItem completion_items = 2;
+  repeated CompletionItem filtered_completion_items = 7;
+  optional RequestInfo request_info = 3;
+  optional LatencyInfo latency_info = 4;
+  optional string model_tag = 5;
+  optional string prompt_id = 6;
+  repeated CodeRange code_ranges = 8;
+}
+
+message ProvideCompletionFeedbackRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+  optional bool is_accepted = 2;
+  optional int64 feedback_delay_ms = 3;
+  optional string completion_id = 4;
+  optional string prompt_id = 5;
+  optional LatencyInfo latency_info = 6;
+  optional exa.codeium_common_pb.ProviderSource source = 7;
+  optional exa.codeium_common_pb.Document document = 8;
+  optional uint64 view_columns_open = 10;
+  optional bool is_intentional_reject = 11;
+  optional bool is_partial = 12;
+  optional string midstream_autocomplete_text = 13;
+  optional bool has_active_vim_extension = 14;
+  optional string trace_id = 15;
+  optional int64 accepted_lines = 16;
+  optional int64 removed_lines = 17;
+  optional exa.codeium_common_pb.ExperimentConfig experiment_config = 9;
+}
+
+message ProvideCompletionFeedbackResponse {
+}
+
+message HeartbeatRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+  repeated exa.codeium_common_pb.ErrorTrace previous_error_traces = 2;
+  optional exa.codeium_common_pb.ExperimentConfig experiment_config = 3;
+}
+
+message HeartbeatResponse {
+  optional google.protobuf.Timestamp last_extension_heartbeat = 1;
+}
+
+message GetRemoteControlInfoRequest {
+}
+
+message GetRemoteControlInfoResponse {
+  optional bool enabled = 1;
+  optional string instance_id = 2;
+  optional string companion_origin = 3;
+}
+
+message ReconnectExtensionServerRequest {
+  optional int32 extension_server_port = 1;
+  optional string extension_server_csrf_token = 2;
+}
+
+message ReconnectExtensionServerResponse {
+}
+
+message SetCloudCodeURLRequest {
+  optional string url = 1;
+}
+
+message SetCloudCodeURLResponse {
+}
+
+message GetStatusRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+}
+
+message GetStatusResponse {
+  optional exa.codeium_common_pb.Status status = 1;
+}
+
+message GetCascadeModelConfigsRequest {
+  oneof _filter {
+    bool filter = 2;
+  }
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+}
+
+message GetCascadeModelConfigsResponse {
+  oneof _default_override_model_config {
+    exa.codeium_common_pb.DefaultOverrideModelConfig default_override_model_config = 3;
+  }
+  repeated exa.codeium_common_pb.ClientModelConfig client_model_configs = 1;
+  repeated exa.codeium_common_pb.ClientModelSort client_model_sorts = 2;
+}
+
+message TeamOrganizationalControls {
+  optional string team_id = 1;
+  repeated string cascade_model_labels = 2;
+  repeated string command_model_labels = 3;
+  optional google.protobuf.Timestamp created_at = 4;
+  optional google.protobuf.Timestamp updated_at = 5;
+  repeated string extension_model_labels = 6;
+}
+
+message GetTeamOrganizationalControlsRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+}
+
+message GetTeamOrganizationalControlsResponse {
+  optional exa.codeium_common_pb.TeamOrganizationalControls controls = 1;
+}
+
+message GetMcpServerTemplatesRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+}
+
+message GetMcpServerTemplatesResponse {
+  repeated exa.codeium_common_pb.McpServerTemplate templates = 1;
+}
+
+message GetCommandModelConfigsRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+}
+
+message GetCommandModelConfigsResponse {
+  repeated exa.codeium_common_pb.ClientModelConfig client_model_configs = 1;
+}
+
+message RecordEventRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+  optional exa.codeium_common_pb.Event event = 2;
+}
+
+message RecordEventResponse {
+}
+
+message CancelRequestRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+  optional uint64 request_id = 2;
+}
+
+message CancelRequestResponse {
+}
+
+message EditConfigurationRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+  optional exa.codeium_common_pb.CompletionConfiguration completion_configuration = 2;
+}
+
+message EditConfigurationResponse {
+  optional exa.codeium_common_pb.CompletionConfiguration completion_configuration = 1;
+}
+
+message GetTranscriptionRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+  optional bytes audio_data = 2;
+}
+
+message GetTranscriptionResponse {
+  optional string transcribed_text = 1;
+}
+
+message RegisterGdmUserRequest {
+}
+
+message RegisterGdmUserResponse {
+  optional bool created = 1;
+  optional string name = 2;
+  optional string email = 3;
+  optional string api_key = 4;
+}
+
+message MigrateApiKeyRequest {
+  optional string api_key = 1;
+}
+
+message MigrateApiKeyResponse {
+  optional string session_token = 1;
+}
+
+message WellSupportedLanguagesRequest {
+}
+
+message WellSupportedLanguagesResponse {
+  repeated exa.codeium_common_pb.Language languages = 1;
+}
+
+message RecordSearchDocOpenRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+  optional string result_id = 2;
+}
+
+message RecordSearchDocOpenResponse {
+}
+
+message RecordSearchResultsViewRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+  optional string cluster_search_id = 2;
+  optional string exact_search_id = 3;
+  repeated string search_result_ids = 4;
+}
+
+message RecordSearchResultsViewResponse {
+}
+
+message ContextInfoRequest {
+}
+
+message ContextInfoResponse {
+  repeated string active_workspaces = 1;
+  repeated string ignored_workspaces = 2;
+}
+
+message RefreshContextForIdeActionRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 8;
+  optional exa.codeium_common_pb.Document active_document = 1;
+  repeated string open_document_filepaths_migrate_me_to_uri = 2;
+  repeated string open_document_uris = 6;
+  repeated exa.codeium_common_pb.Document other_documents = 5;
+  repeated string workspace_paths_migrate_me_to_uri = 3;
+  repeated string workspace_uris = 7;
+  optional bool blocking = 4;
+  optional exa.codeium_common_pb.ExperimentConfig experiment_config = 9;
+  optional IdeAction ide_action = 10;
+}
+
+message RefreshContextForIdeActionResponse {
+}
+
+message RecordChatFeedbackRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+  optional string message_id = 2;
+  optional exa.chat_pb.ChatFeedbackType feedback = 3;
+  optional string reason = 4;
+  optional google.protobuf.Timestamp timestamp = 5;
+}
+
+message RecordChatFeedbackResponse {
+}
+
+message RecordChatPanelSessionRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+  optional google.protobuf.Timestamp start_timestamp = 2;
+  optional google.protobuf.Timestamp end_timestamp = 3;
+}
+
+message RecordChatPanelSessionResponse {
+}
+
+message GetUserAnalyticsSummaryRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+  optional string time_zone = 2;
+  optional google.protobuf.Timestamp start_timestamp = 3;
+  optional google.protobuf.Timestamp end_timestamp = 4;
+}
+
+message GetUserAnalyticsSummaryResponse {
+  optional exa.codeium_common_pb.CompletionStatistics completion_statistics = 1;
+  repeated exa.codeium_common_pb.CompletionByDateEntry completions_by_day = 2;
+  repeated exa.codeium_common_pb.CompletionByLanguageEntry completions_by_language = 3;
+  repeated exa.codeium_common_pb.ChatStatsByModelEntry chats_by_model = 4;
+}
+
+message GetUserStatusRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+}
+
+message GetUserStatusResponse {
+  optional exa.codeium_common_pb.UserStatus user_status = 1;
+  optional exa.codeium_common_pb.PlanInfo plan_info = 2;
+}
+
+message GetProfileDataRequest {
+  optional string api_key = 1;
+}
+
+message GetProfileDataResponse {
+  optional string profile_picture_url = 1;
+}
+
+message GetChangelogRequest {
+  optional string version = 1;
+}
+
+message GetChangelogResponse {
+  optional string path = 1;
+}
+
+message ExitRequest {
+}
+
+message ExitResponse {
+}
+
+message RestartRequest {
+}
+
+message RestartResponse {
+}
+
+message State {
+  optional CodeiumState state = 1;
+  optional string message = 2;
+}
+
+message RequestInfo {
+  optional string prompt_id = 1;
+  optional exa.codeium_common_pb.CompletionsRequest completions_request = 4;
+  optional string typing_as_suggested_prompt_suffix = 5;
+  optional exa.codeium_common_pb.CompletionType completion_type = 6;
+}
+
+message LatencyInfo {
+  optional uint64 client_latency_ms = 1;
+  optional uint64 prompt_latency_ms = 2;
+  repeated exa.codeium_common_pb.PromptStageLatency prompt_stage_latencies = 3;
+  optional uint64 debounce_latency_ms = 4;
+  optional uint64 rpc_latency_ms = 5;
+  optional uint64 network_latency_ms = 6;
+}
+
+message Suffix {
+  optional string text = 1;
+  optional int64 delta_cursor_offset = 2;
+}
+
+message CompletionPart {
+  optional string text = 1;
+  optional uint64 offset = 2;
+  optional CompletionPartType type = 3;
+  optional string prefix = 4;
+  optional uint64 line = 5;
+}
+
+message CompletionItem {
+  optional exa.codeium_common_pb.Completion completion = 1;
+  optional Suffix suffix = 5;
+  optional exa.codeium_common_pb.Range range = 2;
+  optional exa.codeium_common_pb.CompletionSource source = 3;
+  repeated CompletionPart completion_parts = 8;
+}
+
+message AddTrackedWorkspaceRequest {
+  optional string workspace = 1;
+  optional bool do_not_watch_files = 2;
+  optional bool is_passive_workspace = 3;
+}
+
+message AddTrackedWorkspaceResponse {
+}
+
+message RemoveTrackedWorkspaceRequest {
+  optional string workspace = 1;
+  optional bool is_passive_workspace = 2;
+}
+
+message RemoveTrackedWorkspaceResponse {
+}
+
+message GetWorkspaceEditStateRequest {
+}
+
+message WorkspaceEditState {
+  optional string repo_root = 1;
+  optional uint64 num_additions = 2;
+  optional uint64 num_deletions = 3;
+  repeated exa.cortex_pb.ActionResultEdit edits = 4;
+}
+
+message GetWorkspaceEditStateResponse {
+  repeated WorkspaceEditState workspace_edits = 1;
+}
+
+message BranchInfo {
+  optional string name = 1;
+  optional bool is_current_branch = 2;
+}
+
+message RepoInfo {
+  optional string name = 1;
+  optional string repo_path = 2;
+  repeated BranchInfo branches = 3;
+  optional exa.codeium_common_pb.ScmType scm_type = 4;
+  optional string repo_uri = 5;
+  optional bool abfs_workspace = 6;
+}
+
+message GetRepoInfosRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+  repeated string repo_uris = 2;
+}
+
+message GetRepoInfosResponse {
+  repeated RepoInfo repos = 1;
+}
+
+message GetWorkspaceInfosRequest {
+}
+
+message WorkspaceInfo {
+  optional string workspace_uri = 1;
+  optional string git_root_uri = 2;
+}
+
+message GetWorkspaceInfosResponse {
+  optional string home_dir_path = 1;
+  repeated WorkspaceInfo workspace_infos = 2;
+  optional string home_dir_uri = 3;
+  optional string gemini_dir_uri = 4;
+}
+
+message GetLocalUserInfoRequest {
+}
+
+message GetLocalUserInfoResponse {
+  optional string username = 1;
+  optional string home_dir_uri = 2;
+  optional string machine_type = 3;
+}
+
+message SetWorkingDirectoriesRequest {
+  repeated string directory_uris = 1;
+}
+
+message SetWorkingDirectoriesResponse {
+}
+
+message GetWorkingDirectoriesRequest {
+}
+
+message GetWorkingDirectoriesResponse {
+  repeated exa.codeium_common_pb.WorkingDirectoryInfo directories = 1;
+}
+
+message GetJJWorktreesRequest {
+  optional string repo_uri = 1;
+}
+
+message GetJJWorktreesResponse {
+  repeated exa.vcs_pb.JJWorktree worktrees = 1;
+}
+
+message CreateWorktreeRequest {
+  oneof _worktree_name {
+    string worktree_name = 8;
+  }
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+  optional string repo_path = 2;
+  optional string repo_uri = 9;
+  optional string base_branch_name = 3;
+  optional exa.codeium_common_pb.PlanInfo plan_info = 4;
+  repeated exa.codeium_common_pb.TextOrScopeItem items = 5;
+  repeated exa.codeium_common_pb.ImageData images = 6;
+  repeated exa.codeium_common_pb.Media media = 7;
+}
+
+message CreateWorktreeResponse {
+  optional string worktree_dir_uri = 1;
+  optional string worktree_name = 2;
+}
+
+message DeleteWorktreeRequest {
+  optional string worktree_dir_uri = 1;
+  optional string repo_uri = 2;
+}
+
+message DeleteWorktreeResponse {
+  optional bool success = 1;
+  optional string error_message = 2;
+}
+
+message CheckoutWorktreeRequest {
+  optional string worktree_dir_uri = 1;
+  optional string target_workspace_uri = 2;
+  optional bool delete_worktree_after_checkout = 3;
+  optional MergeStrategy merge_strategy = 4;
+}
+
+message CheckoutWorktreeResponse {
+  optional bool success = 1;
+  optional string error_message = 2;
+  optional CheckoutSummary summary = 3;
+  optional string diff_patch = 4;
+}
+
+message CheckoutSummary {
+  optional int32 files_changed = 1;
+  optional int32 additions = 2;
+  optional int32 deletions = 3;
+}
+
+message GetWorktreeDiffRequest {
+  optional string worktree_dir_uri = 1;
+  optional string target_workspace_uri = 2;
+}
+
+message GetWorktreeDiffResponse {
+  optional string diff_patch = 1;
+  optional CheckoutSummary summary = 2;
+}
+
+message GetBattleWorktreeDiffRequest {
+  optional string arm_workspace_uri = 1;
+  optional string parent_workspace_uri = 2;
+}
+
+message GetBattleWorktreeDiffResponse {
+  repeated exa.vcs_pb.VcsFileChange file_changes = 1;
+}
+
+message CreateCitcWorkspaceRequest {
+  oneof _workspace_name {
+    string workspace_name = 7;
+  }
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+  repeated exa.codeium_common_pb.TextOrScopeItem items = 2;
+  repeated exa.codeium_common_pb.Media media = 3;
+  optional bool clone_current_workspace = 4;
+  optional string source_workspace_uri = 5;
+  optional exa.vcs_pb.VcsType vcs_type = 6;
+}
+
+message CreateCitcWorkspaceResponse {
+  optional string workspace_dir_uri = 1;
+  optional string workspace_name = 2;
+}
+
+message GenerateCommitMessageRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+  optional exa.codeium_common_pb.PlanInfo plan_info = 2;
+  optional string repo_root = 3;
+}
+
+message CommitMessageData {
+  optional string repo_root = 1;
+  optional string commit_message_summary = 2;
+  optional string commit_message_description = 3;
+  repeated string changed_files_migrate_me_to_uri = 4;
+  repeated string changed_file_uris = 5;
+}
+
+message GenerateCommitMessageResponse {
+  optional CommitMessageData commit_message = 2;
+}
+
+message RecordCommitMessageSaveRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+  optional string repo_root = 2;
+  optional string branch_name = 3;
+  optional string commit_hash = 4;
+  optional string commit_message = 5;
+  optional google.protobuf.Timestamp commit_timestamp = 6;
+  optional string parent_commit_hash = 7;
+  optional string author_name = 8;
+  optional string author_email = 9;
+}
+
+message RecordCommitMessageSaveResponse {
+}
+
+message UpdatePRForWorktreeRequest {
+  optional string worktree_fs_path = 1;
+  optional string commit_message = 2;
+  optional string title = 3;
+  optional string body = 4;
+}
+
+message UpdatePRForWorktreeResponse {
+  optional string pr_url = 1;
+}
+
+message GetUserSettingsRequest {
+}
+
+message GetUserSettingsResponse {
+  optional exa.codeium_common_pb.UserSettings user_settings = 1;
+}
+
+message SetUserSettingsRequest {
+  optional exa.codeium_common_pb.UserSettings user_settings = 1;
+}
+
+message SetUserSettingsResponse {
+  optional exa.codeium_common_pb.UserSettings user_settings = 1;
+}
+
+message FetchUserInfoRequest {
+}
+
+message FetchUserInfoResponse {
+  optional google.internal.cloud.code.v1internal.UserSettings user_settings = 1;
+}
+
+message SetUserInfoRequest {
+  optional google.internal.cloud.code.v1internal.UserSettings user_settings = 1;
+}
+
+message SetUserInfoResponse {
+  optional google.internal.cloud.code.v1internal.UserSettings user_settings = 1;
+}
+
+message GetDebugDiagnosticsRequest {
+}
+
+message GetDebugDiagnosticsResponse {
+  optional exa.codeium_common_pb.LanguageServerDiagnostics language_server_diagnostics = 1;
+}
+
+message CodeRange {
+  optional exa.codeium_common_pb.CodeSource source = 1;
+  optional uint64 start_offset = 2;
+  optional uint64 end_offset = 3;
+  optional bool modified = 4;
+  optional string completion_id = 5;
+  optional exa.codeium_common_pb.CompletionType completion_type = 6;
+  optional exa.codeium_common_pb.ProviderSource provider_source = 7;
+}
+
+message CodeTrackerState {
+  optional string absolute_path_migrate_me_to_uri = 1;
+  optional string absolute_uri = 6;
+  optional string text = 2;
+  repeated CodeRange ranges = 3;
+  optional string commit = 4;
+  optional string repo_root_migrate_me_to_uri = 5;
+  optional string repo_root_uri = 7;
+}
+
+message GetMatchingContextScopeItemsRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+  repeated exa.codeium_common_pb.ContextScopeType allowed_types = 2;
+  repeated exa.codeium_common_pb.CodeContextType allowed_context_types = 7;
+  optional string query = 3;
+  optional bool fuzzy_match = 4;
+  optional int32 max_items = 5;
+  optional bool case_insensitive = 6;
+  optional string repo_filter = 8;
+  optional uint64 cancel_token = 9;
+}
+
+message GetMatchingContextScopeItemsResponse {
+  repeated exa.codeium_common_pb.ContextScopeItem items = 1;
+}
+
+message SetupUniversitySandboxRequest {
+}
+
+message SetupUniversitySandboxResponse {
+  optional string base_directory = 1;
+}
+
+message UnifiedDiffChange {
+  optional string text = 1;
+  optional UnifiedDiffChangeType type = 2;
+}
+
+message UnifiedDiff {
+  repeated UnifiedDiffChange changes = 1;
+}
+
+message CodeTheme {
+  optional string background = 1;
+  optional string text = 2;
+  optional string whitespace = 3;
+  optional string other = 4;
+  optional string literal = 5;
+  optional string literal_string = 6;
+  optional string number = 7;
+  optional string operator = 8;
+  optional string punctuation = 9;
+  optional string generic = 10;
+  optional string name = 11;
+  optional string keyword = 12;
+  optional string comment = 13;
+  optional string error = 14;
+}
+
+message OnboardingItemState {
+  optional exa.codeium_common_pb.OnboardingActionType action_type = 1;
+  optional bool completed = 2;
+}
+
+message OnboardingState {
+  optional bool has_skipped = 1;
+  repeated OnboardingItemState items = 2;
+}
+
+message ResetOnboardingRequest {
+  optional bool clear_history = 1;
+}
+
+message ResetOnboardingResponse {
+}
+
+message SkipOnboardingRequest {
+}
+
+message SkipOnboardingResponse {
+}
+
+message GetUserTrajectoryDebugRequest {
+  optional bool include_all_trajectories = 1;
+}
+
+message GetUserTrajectoryDebugResponse {
+  repeated exa.jetski_cortex_pb.ImplicitTrajectory mainline = 1;
+  optional gemini_coder.Trajectory granular = 2;
+  optional SupercompletePromptTrajectory supercomplete = 3;
+}
+
+message SupercompletePromptTrajectory {
+  optional gemini_coder.Trajectory trajectory = 1;
+  repeated int32 included_steps = 2;
+}
+
+message GetUserTrajectoryDescriptionsRequest {
+}
+
+message GetUserTrajectoryDescriptionsResponse {
+  repeated exa.cortex_pb.ImplicitTrajectoryDescription trajectories = 1;
+}
+
+message ForceBackgroundResearchRefreshRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+  optional string mainline_trajectory_id = 2;
+  optional bool blocking = 3;
+  optional bool full_refresh = 4;
+}
+
+message ForceBackgroundResearchRefreshResponse {
+}
+
+message ReplayGroundTruthTrajectoryRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+  repeated gemini_coder.Step replay_steps = 2;
+  optional string cascade_id = 3;
+  optional exa.cortex_pb.CascadeConfig cascade_config = 4;
+}
+
+message ReplayGroundTruthTrajectoryResponse {
+  optional gemini_coder.Trajectory trajectory = 1;
+}
+
+message InitializeCascadePanelStateRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+  optional exa.codeium_common_pb.UserStatus user_status = 2;
+}
+
+message InitializeCascadePanelStateResponse {
+}
+
+message GetConversationMetadataRequest {
+  optional string conversation_id = 1;
+}
+
+message GetConversationMetadataResponse {
+  optional exa.cortex_pb.CortexTrajectoryMetadata metadata = 1;
+}
+
+message GetTurnDiffRequest {
+  optional string conversation_id = 1;
+  optional uint32 step_index = 2;
+}
+
+message FileDiffData {
+  optional int32 additions = 1;
+  optional int32 deletions = 2;
+  optional string original_contents = 3;
+  optional string modified_contents = 4;
+  optional bool is_artifact_file = 5;
+}
+
+message GetTurnDiffResponse {
+  message FileDiffsEntry {
+    optional string key = 1;
+    optional FileDiffData value = 2;
+  }
+  repeated GetTurnDiffResponse.FileDiffsEntry file_diffs = 1;
+  optional int32 total_additions = 2;
+  optional int32 total_deletions = 3;
+  optional exa.cortex_pb.CortexStepUserInput user_input = 4;
+  optional int32 turn_start_index = 5;
+  optional int32 turn_end_index_exclusive = 6;
+}
+
+message GetTrajectoryFileDiffsRequest {
+  optional string conversation_id = 1;
+  repeated string file_uris = 2;
+}
+
+message GetTrajectoryFileDiffsResponse {
+  repeated exa.cortex_pb.TrajectoryFileDiff diffs = 1;
+  repeated string unavailable_uris = 2;
+}
+
+message GetCodeActionDiffRequest {
+  optional string cascade_id = 1;
+  optional int32 step_index = 2;
+}
+
+message GetCodeActionDiffResponse {
+  optional exa.diff_action_pb.DiffBlock diff = 1;
+}
+
+message NewEnvironmentArgs {
+  optional string name = 1;
+  optional string environment_id = 2;
+  optional bool sync_jj_workspace_to_head = 3;
+}
+
+message DefaultProjectEnvironment {
+}
+
+message ProjectEnvironmentConfig {
+  oneof target {
+    string environment_id = 2;
+    NewEnvironmentArgs new_environment_args = 3;
+    DefaultProjectEnvironment default_project_environment = 4;
+  }
+  optional string project_id = 1;
+}
+
+message ProjectEnvironmentInfo {
+  optional string environment_id = 1;
+  repeated string workspace_uris = 2;
+  optional string warning = 3;
+}
+
+message LoadSharedTrajectoryRequest {
+  optional string path = 1;
+}
+
+message LoadSharedTrajectoryResponse {
+  optional string cascade_id = 1;
+}
+
+message StartCascadeRequest {
+  message CitcWorkspaceDetails {
+    optional string username = 1;
+    optional string citc_alias = 2;
+    optional int64 citc_id = 3;
+  }
+  message CitcWorkspaceDetailsEntry {
+    optional string key = 1;
+    optional StartCascadeRequest.CitcWorkspaceDetails value = 2;
+  }
+  oneof _cascade_id {
+    string cascade_id = 7;
+  }
+  oneof _active_profile {
+    string active_profile = 19;
+  }
+  oneof _agent_path {
+    string agent_path = 20;
+  }
+  optional exa.jetski_cortex_pb.BaseTrajectoryIdentifier base_trajectory_identifier = 3;
+  optional exa.cortex_pb.SourceMetadata source_metadata = 13;
+  optional exa.cortex_pb.CortexTrajectorySource source = 4;
+  optional exa.cortex_pb.CortexTrajectoryType trajectory_type = 5;
+  optional exa.cortex_pb.AgentScriptItem agent_script_item = 6;
+  optional exa.codeium_common_pb.Model requested_model = 14;
+  repeated string workspace_uris = 8;
+  repeated string override_workspace_uris = 9;
+  optional string parent_conversation_id = 12;
+  optional exa.cortex_pb.SubagentDescriptor subagent_descriptor = 21;
+  repeated StartCascadeRequest.CitcWorkspaceDetailsEntry citc_workspace_details = 10;
+  optional exa.cortex_pb.CustomAgentSpec custom_agent_spec = 11;
+  optional ProjectEnvironmentConfig project_env_config = 17;
+  repeated string tags = 18;
+  optional exa.codeium_common_pb.RemoteControlDetails remote_control_details = 22;
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+  optional exa.codeium_common_pb.ExperimentConfig experiment_config = 2;
+}
+
+message StartCascadeResponse {
+  optional string cascade_id = 1;
+  optional ProjectEnvironmentInfo project_env_info = 2;
+}
+
+message SlashCommandArgument {
+  oneof _default_value {
+    string default_value = 4;
+  }
+  optional string name = 1;
+  optional string description = 2;
+  optional bool required = 3;
+}
+
+message SlashCommandDefinition {
+  optional exa.codeium_common_pb.SlashCommandInfo info = 1;
+  optional string title = 2;
+  optional string description = 3;
+  repeated SlashCommandArgument arguments = 4;
+}
+
+message GetSlashCommandsRequest {
+  oneof _active_profile {
+    string active_profile = 4;
+  }
+  oneof _enable_personal {
+    bool enable_personal = 5;
+  }
+  optional exa.cortex_pb.CascadeConfig cascade_config = 1;
+  optional string cascade_id = 2;
+  repeated string workspace_uris = 3;
+  optional exa.cortex_pb.CustomAgentSpec custom_agent_spec = 6;
+  optional exa.cortex_pb.AgentScriptItem selected_agent_script = 7;
+}
+
+message GetSlashCommandsResponse {
+  repeated SlashCommandDefinition commands = 1;
+}
+
+message SetOrVerifyStaticConfigRequest {
+  optional string cascade_id = 1;
+  optional exa.cortex_pb.CustomAgentSpec custom_agent_spec = 2;
+}
+
+message SetOrVerifyStaticConfigResponse {
+}
+
+message GetCascadeTrajectoryRequest {
+  optional string cascade_id = 1;
+  optional ClientTrajectoryVerbosity verbosity = 2;
+  optional exa.jetski_cortex_pb.ClientTrajectoryVerbosity trajectory_verbosity = 3;
+  optional bool disable_rehydration = 4;
+}
+
+message GetCascadeTrajectoryResponse {
+  optional gemini_coder.Trajectory trajectory = 1;
+  optional exa.cortex_pb.CascadeRunStatus status = 2;
+  optional uint32 num_total_steps = 3;
+  optional uint32 num_total_generator_metadata = 4;
+  optional uint32 num_total_executor_metadata = 5;
+}
+
+message GetArtifactSnapshotsRequest {
+  optional string cascade_id = 1;
+}
+
+message GetArtifactSnapshotsResponse {
+  repeated exa.cortex_pb.ArtifactSnapshot artifact_snapshots = 1;
+}
+
+message GetUserTrajectoryRequest {
+  optional string trajectory_id = 1;
+}
+
+message GetUserTrajectoryResponse {
+  optional gemini_coder.Trajectory trajectory = 1;
+}
+
+message GetCascadeTrajectoryStepsRequest {
+  optional string cascade_id = 1;
+  optional uint32 step_offset = 2;
+  optional ClientTrajectoryVerbosity verbosity = 3;
+  optional exa.jetski_cortex_pb.ClientTrajectoryVerbosity trajectory_verbosity = 4;
+  optional bool disable_rehydration = 5;
+}
+
+message GetCascadeTrajectoryStepsResponse {
+  repeated gemini_coder.Step steps = 1;
+}
+
+message GetCascadeTrajectoryGeneratorMetadataRequest {
+  optional string cascade_id = 1;
+  optional uint32 generator_metadata_offset = 2;
+  optional bool include_messages = 3;
+}
+
+message GetCascadeTrajectoryGeneratorMetadataResponse {
+  repeated exa.cortex_pb.CortexStepGeneratorMetadata generator_metadata = 1;
+}
+
+message GetCascadeTrajectoryExecutorMetadatasRequest {
+  optional string cascade_id = 1;
+  optional uint32 executor_metadata_offset = 2;
+}
+
+message GetCascadeTrajectoryExecutorMetadatasResponse {
+  repeated exa.cortex_pb.ExecutorMetadata executor_metadata = 1;
+}
+
+message GetAllCascadeTrajectoriesRequest {
+  optional bool exclude_subtrajectories = 1;
+}
+
+message GetAllCascadeTrajectoriesResponse {
+  message TrajectorySummariesEntry {
+    optional string key = 1;
+    optional exa.jetski_cortex_pb.CascadeTrajectorySummary value = 2;
+  }
+  repeated GetAllCascadeTrajectoriesResponse.TrajectorySummariesEntry trajectory_summaries = 1;
+}
+
+message CancelCascadeInvocationRequest {
+  oneof _notify_parent {
+    bool notify_parent = 3;
+  }
+  optional string cascade_id = 1;
+  optional bool kill_background_tasks = 2;
+}
+
+message CancelCascadeInvocationResponse {
+}
+
+message ForceStopCascadeTreeRequest {
+  optional string conversation_id = 1;
+}
+
+message ForceStopCascadeTreeResponse {
+  repeated string stopped_conversation_ids = 1;
+}
+
+message CancelCascadeStepsRequest {
+  optional string cascade_id = 1;
+  repeated uint32 step_indices = 2;
+}
+
+message CancelCascadeStepsResponse {
+}
+
+message SendStepsToBackgroundRequest {
+  optional string conversation_id = 1;
+  repeated uint32 step_indices = 2;
+}
+
+message SendStepsToBackgroundResponse {
+}
+
+message SkipBrowserSubagentRequest {
+  optional string cascade_id = 1;
+  optional int32 step_index = 2;
+}
+
+message SkipBrowserSubagentResponse {
+}
+
+message EditorState {
+  optional exa.codeium_common_pb.Document active_document = 1;
+  repeated exa.codeium_common_pb.Document other_documents = 2;
+}
+
+message SendUserCascadeMessageRequest {
+  oneof _active_profile {
+    string active_profile = 23;
+  }
+  oneof _user_identity {
+    exa.cortex_pb.UserIdentity user_identity = 24;
+  }
+  oneof _editor_state {
+    EditorState editor_state = 25;
+  }
+  optional exa.codeium_common_pb.Metadata metadata = 3;
+  optional string cascade_id = 1;
+  repeated exa.codeium_common_pb.TextOrScopeItem items = 2;
+  repeated exa.codeium_common_pb.ImageData images = 6;
+  repeated exa.codeium_common_pb.ArtifactComment artifact_comments = 10;
+  repeated exa.codeium_common_pb.FileDiffComment file_diff_comments = 12;
+  repeated exa.codeium_common_pb.FileComment file_comments = 13;
+  repeated exa.codeium_common_pb.Media media = 14;
+  optional exa.cortex_pb.CascadeConfig cascade_config = 5;
+  optional exa.cortex_pb.CustomAgentSpec custom_agent_spec = 19;
+  optional exa.codeium_common_pb.ExperimentConfig experiment_config = 4;
+  optional bool blocking = 8;
+  repeated gemini_coder.Step additional_steps = 9;
+  optional exa.chat_client_server_pb.ChatClientRequestStreamClientType client_type = 11;
+  optional bool propagate_error = 16;
+  optional exa.cortex_pb.CortexStepPlannerResponse planner_response = 17;
+  optional bool continue_after_injection = 20;
+  optional AgentMessageOrigin message_origin = 18;
+  repeated string tags = 21;
+  optional exa.cortex_pb.MessageDeliveryStrategy delivery_strategy = 22;
+  optional exa.cortex_pb.CustomExtensions custom_extensions = 27;
+  optional exa.codeium_common_pb.RemoteControlDetails remote_control_details = 26;
+}
+
+message SendUserCascadeMessageResponse {
+}
+
+message DetectBattleModeAutoTriggerRequest {
+  optional string cascade_id = 1;
+  optional exa.codeium_common_pb.Model model = 2;
+  optional SendUserCascadeMessageRequest user_message = 3;
+}
+
+message DetectBattleModeAutoTriggerResponse {
+  optional int32 target_battle_n = 2;
+  optional string trigger_tag = 3;
+  optional string banner_text = 4;
+}
+
+message StartBattleModeRequest {
+  oneof _fork_at_step_index {
+    int32 fork_at_step_index = 4;
+  }
+  repeated SendUserCascadeMessageRequest requests = 11;
+  optional int32 num_forks = 2;
+  repeated exa.codeium_common_pb.Model models = 3;
+  optional bool auto_triggered = 5;
+  repeated exa.cortex_pb.AgentScriptItem agent_scripts = 6;
+  repeated string agent_paths = 9;
+  repeated string children_conversation_ids = 7;
+  optional string trigger_tag = 8;
+  optional exa.cortex_pb.CloneStrategy clone_strategy = 10;
+  repeated string contrib_variants = 12;
+  optional SendUserCascadeMessageRequest request = 1;
+}
+
+message StartBattleModeResponse {
+  repeated string children_conversation_ids = 1;
+  optional int32 start_step_index = 2;
+}
+
+message GetContribVariantsRequest {
+}
+
+message GetContribVariantsResponse {
+  repeated string variants = 1;
+}
+
+message EndBattleModeRequest {
+  optional string winner_conversation_id = 1;
+  optional MergeStrategy merge_strategy = 2;
+  optional exa.cortex_pb.BattleEndType end_type = 3;
+  optional string source_conversation_id = 4;
+  optional bool force_stop_running = 5;
+}
+
+message EndBattleModeError {
+  optional EndBattleModeErrorType error_type = 1;
+  optional string error_message = 2;
+}
+
+message EndBattleModeResponse {
+  optional string main_conversation_id = 1;
+  optional EndBattleModeError error = 2;
+  optional exa.codeium_common_pb.Model winning_model = 3;
+}
+
+message EliminateBattleModeArmRequest {
+  optional string source_conversation_id = 1;
+  optional string eliminated_conversation_id = 2;
+}
+
+message EliminateBattleModeArmResponse {
+  optional exa.cortex_pb.BattleModeInfo battle_mode_info = 1;
+}
+
+message SignalExecutableIdleRequest {
+  optional string conversation_id = 1;
+}
+
+message SignalExecutableIdleResponse {
+}
+
+message WaitForConversationFullyIdleRequest {
+  optional string conversation_id = 1;
+  optional int32 inactivity_timeout_seconds = 2;
+  optional int32 stabilization_duration_seconds = 3;
+  optional bool return_on_executor_error = 4;
+}
+
+message WaitForConversationFullyIdleResponse {
+  optional bool timed_out = 1;
+}
+
+message SendAllQueuedMessagesRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+  optional string cascade_id = 2;
+  optional exa.cortex_pb.CascadeConfig cascade_config = 3;
+}
+
+message SendAllQueuedMessagesResponse {
+}
+
+message DeleteQueuedUserInputStepRequest {
+  optional string cascade_id = 1;
+  optional int32 step_index = 2;
+}
+
+message DeleteQueuedUserInputStepResponse {
+}
+
+message SaveMediaAsArtifactRequest {
+  optional exa.codeium_common_pb.Media media = 1;
+}
+
+message SaveMediaAsArtifactResponse {
+  optional string uri = 1;
+}
+
+message DeleteMediaArtifactRequest {
+  optional string uri = 1;
+}
+
+message DeleteMediaArtifactResponse {
+  optional bool success = 1;
+  optional string error_message = 2;
+}
+
+message RevertToCascadeStepRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 3;
+  optional string cascade_id = 1;
+  optional int32 step_index = 2;
+  optional exa.codeium_common_pb.ExperimentConfig experiment_config = 4;
+  optional exa.cortex_pb.CascadeConfig override_config = 5;
+  optional bool conversation_only = 6;
+}
+
+message RevertToCascadeStepResponse {
+  optional exa.cortex_pb.RevertMetadata metadata = 1;
+}
+
+message CodeEditRevertPreview {
+  optional string file_uri = 1;
+  optional exa.diff_action_pb.UnifiedDiff diff = 2;
+  optional CodeRevertActionType action_type = 3;
+}
+
+message GetRevertPreviewRequest {
+  optional string cascade_id = 1;
+  optional int32 step_index = 2;
+  optional exa.codeium_common_pb.Metadata metadata = 3;
+  optional exa.cortex_pb.CascadeConfig override_config = 4;
+}
+
+message GetRevertPreviewResponse {
+  repeated CodeEditRevertPreview code_edit_previews = 1;
+}
+
+message RecordUserStepSnapshotRequest {
+  optional string cascade_id = 1;
+  optional int32 step_index = 2;
+  optional exa.cortex_pb.UserStepSnapshot snapshot = 3;
+}
+
+message RecordUserStepSnapshotResponse {
+}
+
+message HandleCascadeUserInteractionRequest {
+  optional string cascade_id = 1;
+  optional exa.cortex_pb.CascadeUserInteraction interaction = 2;
+}
+
+message HandleCascadeUserInteractionResponse {
+}
+
+message AcknowledgeCascadeCodeEditRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 4;
+  optional string cascade_id = 1;
+  repeated string absolute_uri = 2;
+  repeated string contents = 5;
+  optional bool accept = 3;
+}
+
+message AcknowledgeCascadeCodeEditResponse {
+}
+
+message CodeAcknowledgementRequestInfo {
+  optional string uri_path = 1;
+  repeated uint32 step_indices = 2;
+  optional string pre_code_actions_state = 3;
+  optional string post_code_actions_state = 4;
+}
+
+message AcknowledgeCodeActionStepRequest {
+  optional string cascade_id = 1;
+  optional bool accept = 3;
+  optional string written_feedback = 4;
+  optional exa.cortex_pb.CodeAcknowledgementScope acknowledgement_scope = 5;
+  repeated CodeAcknowledgementRequestInfo code_acknowledgement_request_infos = 7;
+}
+
+message AcknowledgeCodeActionStepResponse {
+}
+
+message GetCodeValidationStatesRequest {
+  optional string cascade_id = 1;
+}
+
+message GetCodeValidationStatesResponse {
+  repeated ValidationState states = 1;
+}
+
+message ValidationState {
+  optional string uri = 1;
+  optional string last_acknowledged_state = 2;
+  optional string current_state = 3;
+  optional bool last_state_file_nonexistent = 4;
+}
+
+message DeleteCascadeTrajectoryRequest {
+  optional string cascade_id = 1;
+}
+
+message DeleteCascadeTrajectoryResponse {
+}
+
+message ResolveOutstandingStepsRequest {
+  optional string cascade_id = 1;
+}
+
+message ResolveOutstandingStepsResponse {
+}
+
+message StreamTerminalShellCommandResponse {
+}
+
+message GetWebDocsOptionsRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+}
+
+message GetWebDocsOptionsResponse {
+  repeated exa.codeium_common_pb.WebDocsOption options = 1;
+}
+
+message UpdateDevExperimentsRequest {
+  optional exa.codeium_common_pb.ExperimentConfig experiment_config = 1;
+}
+
+message UpdateDevExperimentsResponse {
+}
+
+message SetBaseExperimentsRequest {
+  optional exa.codeium_common_pb.ExperimentConfig experiment_config = 1;
+}
+
+message SetBaseExperimentsResponse {
+}
+
+message GetCascadeModelConfigDataRequest {
+}
+
+message GetCascadeMemoriesRequest {
+}
+
+message GetCascadeMemoriesResponse {
+  repeated exa.cortex_pb.CortexMemory memories = 1;
+}
+
+message GetModelStatusesRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+}
+
+message GetModelStatusesResponse {
+  repeated exa.codeium_common_pb.ModelStatusInfo model_status_infos = 1;
+}
+
+message DeleteCascadeMemoryRequest {
+  optional string memory_id = 1;
+}
+
+message DeleteCascadeMemoryResponse {
+}
+
+message UpdateCascadeMemoryRequest {
+  optional string memory_id = 1;
+  optional string title = 2;
+  optional string content = 3;
+  repeated string tags = 4;
+}
+
+message UpdateCascadeMemoryResponse {
+}
+
+message GetUserMemoriesRequest {
+}
+
+message GetUserMemoriesResponse {
+  repeated exa.cortex_pb.CortexMemory memories = 1;
+}
+
+message GetConversationTagsRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+}
+
+message GetConversationTagsResponse {
+  message ConversationTagsEntry {
+    optional string key = 1;
+    optional ConversationTagList value = 2;
+  }
+  repeated GetConversationTagsResponse.ConversationTagsEntry conversation_tags = 1;
+}
+
+message ConversationTagList {
+  repeated string tags = 1;
+}
+
+message UpdateConversationTagsRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+  optional string cascade_id = 2;
+  repeated string tags = 3;
+}
+
+message UpdateConversationTagsResponse {
+}
+
+message UpdateConversationAnnotationsRequest {
+  optional string cascade_id = 1;
+  optional exa.jetski_cortex_pb.ConversationAnnotations annotations = 2;
+  optional bool merge_annotations = 3;
+  repeated string cascade_ids = 4;
+}
+
+message UpdateConversationAnnotationsResponse {
+}
+
+message RefreshMcpServersRequest {
+  oneof _server_name {
+    string server_name = 2;
+  }
+  optional bool shallow = 1;
+}
+
+message RefreshMcpServersResponse {
+}
+
+message ToggleMcpServerRequest {
+  optional string server_name = 1;
+  optional bool enabled = 2;
+}
+
+message ToggleMcpServerResponse {
+}
+
+message GetMcpServerStatesRequest {
+}
+
+message GetMcpServerStatesResponse {
+  repeated exa.cortex_pb.McpServerState states = 1;
+  optional bool is_loading = 2;
+}
+
+message SubscribeToMcpServerStatesRequest {
+}
+
+message SubscribeToMcpServerStatesResponse {
+  repeated exa.cortex_pb.McpServerState states = 1;
+  optional bool is_loading = 2;
+}
+
+message CompleteMcpOAuthRequest {
+  optional string server_name = 1;
+  optional string authorization_code = 2;
+}
+
+message CompleteMcpOAuthResponse {
+}
+
+message DisconnectMcpOAuthRequest {
+  optional string server_name = 1;
+}
+
+message DisconnectMcpOAuthResponse {
+}
+
+message GetAllWorkflowsRequest {
+  oneof _active_profile {
+    string active_profile = 2;
+  }
+  oneof _enable_personal {
+    bool enable_personal = 3;
+  }
+  repeated string workspace_uris = 1;
+}
+
+message GetAllWorkflowsResponse {
+  repeated exa.cortex_pb.WorkflowSpec workflows = 2;
+}
+
+message GetAllCustomAgentConfigsRequest {
+}
+
+message GetAllCustomAgentConfigsResponse {
+  message ConfigMapEntry {
+    optional string key = 1;
+    optional string value = 2;
+  }
+  repeated GetAllCustomAgentConfigsResponse.ConfigMapEntry config_map = 1;
+}
+
+message CopyBuiltinWorkflowToWorkspaceRequest {
+  optional exa.cortex_pb.WorkflowSpec workflow = 1;
+  optional exa.codeium_common_pb.Metadata metadata = 2;
+}
+
+message CopyBuiltinWorkflowToWorkspaceResponse {
+  optional exa.cortex_pb.WorkflowSpec workflow = 1;
+}
+
+message GetAllRulesRequest {
+  oneof _active_profile {
+    string active_profile = 2;
+  }
+  oneof _enable_personal {
+    bool enable_personal = 3;
+  }
+  repeated string workspace_uris = 1;
+}
+
+message GetAllRulesResponse {
+  repeated exa.cortex_pb.CortexMemory memories = 2;
+}
+
+message GetCustomizationStatesRequest {
+  repeated string workspace_uris = 1;
+}
+
+message GetCustomizationStatesResponse {
+  repeated exa.cortex_pb.LoadedCustomizations.LoadedCustomization states = 1;
+}
+
+message GetAllSkillsRequest {
+  oneof _active_profile {
+    string active_profile = 2;
+  }
+  oneof _enable_personal {
+    bool enable_personal = 3;
+  }
+  oneof _include_shadowed {
+    bool include_shadowed = 4;
+  }
+  repeated string workspace_uris = 1;
+}
+
+message GetAllSkillsResponse {
+  repeated exa.cortex_pb.WorkflowSpec skills = 1;
+}
+
+message GetSkillMarketplaceLinkRequest {
+  optional string skill_path = 1;
+}
+
+message GetSkillMarketplaceLinkResponse {
+  optional string marketplace_url = 1;
+}
+
+message ScanSkillsConfigFileRequest {
+  optional string config_file_path = 1;
+  optional string workspace_uri = 2;
+}
+
+message ScanSkillsConfigFileResponse {
+  repeated exa.cortex_pb.WorkflowSpec skills = 1;
+}
+
+message ListMcpResourcesRequest {
+  oneof _server_name {
+    string server_name = 1;
+  }
+  oneof _query {
+    string query = 2;
+  }
+}
+
+message ListMcpResourcesResponse {
+  repeated exa.codeium_common_pb.McpResourceItem resources = 1;
+}
+
+message ListMcpPromptsRequest {
+}
+
+message ListMcpPromptsResponse {
+  repeated exa.cortex_pb.McpPromptSpec prompts = 1;
+}
+
+message GetMcpPromptRequest {
+  message ArgumentsEntry {
+    optional string key = 1;
+    optional string value = 2;
+  }
+  optional string server_name = 1;
+  optional string name = 2;
+  repeated GetMcpPromptRequest.ArgumentsEntry arguments = 3;
+}
+
+message GetMcpPromptResponse {
+  optional string description = 1;
+  repeated exa.codeium_common_pb.McpPromptMessage messages = 2;
+}
+
+message UpdateEnterpriseExperimentsFromUrlRequest {
+  optional string portal_url = 1;
+}
+
+message UpdateEnterpriseExperimentsFromUrlResponse {
+  optional bool success = 1;
+  optional string error_message = 2;
+  optional exa.codeium_common_pb.ExperimentConfig experiment_config = 3;
+}
+
+message ImportFromCursorRequest {
+  optional string source_path = 1;
+}
+
+message ImportFromCursorResponse {
+  repeated string copied_files = 1;
+  repeated string duplicate_files = 2;
+  repeated string problem_files = 3;
+}
+
+message CreateCustomizationFileRequest {
+  optional CustomizationFileType file_type = 1;
+  optional string file_name = 2;
+  optional string workspace_uri = 3;
+}
+
+message CreateCustomizationFileResponse {
+  optional string file_path = 1;
+}
+
+message SendActionToChatPanelRequest {
+  optional string action_type = 1;
+  repeated bytes payload = 2;
+}
+
+message SendActionToChatPanelResponse {
+}
+
+message RecordUserGrepRequest {
+  optional string query = 1;
+  repeated exa.cortex_pb.GrepSearchResult results = 2;
+  optional google.protobuf.Timestamp timestamp = 3;
+}
+
+message RecordUserGrepResponse {
+}
+
+message GetUnleashDataRequest {
+  message PropertiesEntry {
+    optional string key = 1;
+    optional string value = 2;
+  }
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+  repeated GetUnleashDataRequest.PropertiesEntry properties = 2;
+}
+
+message GetUnleashDataResponse {
+  optional exa.codeium_common_pb.UnleashContext context = 1;
+  optional exa.codeium_common_pb.ExperimentConfig experiment_config = 2;
+}
+
+message GetMendelFlagsRequest {
+}
+
+message GetMendelFlagsResponse {
+  oneof _webrtc_mesh_ready {
+    bool webrtc_mesh_ready = 2;
+  }
+  optional exa.codeium_common_pb.ExperimentConfig experiment_config = 1;
+}
+
+message ShouldEnableUnleashRequest {
+}
+
+message ShouldEnableUnleashResponse {
+  optional bool should_enable = 1;
+}
+
+message GetPatchAndCodeChangeRequest {
+  optional string intent = 1;
+  optional exa.codeium_common_pb.GitRepoInfo base_state_repo_info = 2;
+  optional string repo_path = 3;
+}
+
+message GetPatchAndCodeChangeResponse {
+  optional string patch_string = 1;
+  optional exa.code_edit.code_edit_pb.CodeChangeWithContext code_change_with_context = 2;
+}
+
+message ConvertTrajectoryToMarkdownRequest {
+  optional gemini_coder.Trajectory trajectory = 1;
+  optional string conversation_id = 2;
+}
+
+message ConvertTrajectoryToMarkdownResponse {
+  optional string markdown = 1;
+}
+
+message LoadTrajectoryRequest {
+  optional string cascade_id = 1;
+}
+
+message LoadTrajectoryResponse {
+}
+
+message ImportProjectFromUrlRequest {
+  oneof _gcp_group_name {
+    string gcp_group_name = 3;
+  }
+  optional string blob_id = 1;
+  optional string signature = 2;
+}
+
+message ImportProjectFromUrlResponse {
+  optional string project_name = 1;
+  optional string project_root_uri = 2;
+  optional bool should_download_firebase_skill = 3;
+  optional string latest_conversation_id = 4;
+}
+
+message CreateTrajectoryShareRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+  optional exa.cortex_pb.TrajectoryShareStatus share_status = 3;
+  optional string cascade_id = 4;
+}
+
+message CreateTrajectoryShareResponse {
+  optional string url = 1;
+}
+
+message GetAvailableCascadePluginsRequest {
+  oneof _search_query {
+    string search_query = 3;
+  }
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+  optional string os = 2;
+}
+
+message GetAvailableCascadePluginsResponse {
+  repeated exa.cascade_plugins_pb.CascadePluginTemplate plugins = 1;
+}
+
+message InstallCascadePluginRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+  optional string plugin_id = 2;
+}
+
+message InstallCascadePluginResponse {
+  optional int64 installation_count = 1;
+}
+
+message GetCascadePluginByIdRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+  optional string os = 2;
+  optional string plugin_id = 3;
+}
+
+message GetCascadePluginByIdResponse {
+  optional exa.cascade_plugins_pb.CascadePluginTemplate plugin = 1;
+}
+
+message RecordLintsRequest {
+  optional exa.codeium_common_pb.Language current_language = 1;
+  repeated exa.codeium_common_pb.CodeDiagnostic lints = 2;
+  optional google.protobuf.Timestamp timestamp = 3;
+}
+
+message RecordLintsResponse {
+}
+
+message StatUriRequest {
+  optional string uri = 1;
+}
+
+message StatUriResponse {
+  optional FileType file_type = 1;
+  optional google.protobuf.Timestamp mod_time = 2;
+  optional string normalized_uri = 3;
+  optional int64 size = 4;
+}
+
+message ReadFileRequest {
+  optional string uri = 1;
+}
+
+message ReadFileResponse {
+  optional bytes content = 1;
+  optional exa.codeium_common_pb.Language language = 2;
+}
+
+message CheckDevToolsActivePortRequest {
+}
+
+message CheckDevToolsActivePortResponse {
+  optional bool exists = 1;
+}
+
+message WriteFileRequest {
+  optional string uri = 1;
+  optional bytes content = 2;
+  optional bool overwrite = 3;
+}
+
+message WriteFileResponse {
+}
+
+message CreateDebugBundleRequest {
+  message ExtraFilesEntry {
+    optional string key = 1;
+    optional bytes value = 2;
+  }
+  repeated CreateDebugBundleRequest.ExtraFilesEntry extra_files = 1;
+}
+
+message CreateDebugBundleResponse {
+  optional string bundle_uri = 1;
+}
+
+message UploadToDriveRequest {
+  optional string file_uri = 1;
+}
+
+message UploadToDriveResponse {
+  optional string web_view_link = 1;
+}
+
+message ReadDirRequest {
+  optional string uri = 1;
+}
+
+message ReadDirEntry {
+  optional string uri = 1;
+  optional FileType file_type = 2;
+}
+
+message ReadDirResponse {
+  repeated ReadDirEntry entries = 1;
+}
+
+message DeleteFileOrDirectoryRequest {
+  optional string uri = 1;
+}
+
+message DeleteFileOrDirectoryResponse {
+}
+
+message CreateDirectoryRequest {
+  optional string uri = 1;
+}
+
+message CreateDirectoryResponse {
+}
+
+message WatchDirectoryRequest {
+  repeated string uris = 3;
+}
+
+message WatchDirectoryResponse {
+  repeated string uri = 1;
+}
+
+message SetBrowserOpenConversationRequest {
+  oneof _expires_at {
+    google.protobuf.Timestamp expires_at = 2;
+  }
+  optional string cascade_id = 1;
+}
+
+message SetBrowserOpenConversationResponse {
+}
+
+message GetBrowserOpenConversationRequest {
+}
+
+message GetBrowserOpenConversationResponse {
+  oneof _cascade_id {
+    string cascade_id = 1;
+  }
+}
+
+message RecordInteractiveCascadeFeedbackRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+  optional string cascade_id = 2;
+  optional int32 step_index = 3;
+  optional int32 chunk_index = 4;
+  optional exa.cortex_pb.AcknowledgementType acknowledgement_type = 5;
+}
+
+message RecordInteractiveCascadeFeedbackResponse {
+}
+
+message GetCascadeNuxesRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+}
+
+message GetCascadeNuxesResponse {
+  repeated exa.codeium_common_pb.CascadeNUXConfig nuxes = 1;
+}
+
+message RegisterInteractionRequest {
+  optional google.internal.cloud.code.v1internal.Interaction interaction = 1;
+}
+
+message RegisterInteractionResponse {
+  optional string message = 1;
+}
+
+message GetStaticExperimentStatusRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+}
+
+message GetStaticExperimentStatusResponse {
+  repeated exa.chat_pb.ChatExperimentStatus status = 1;
+}
+
+message AnalyticsEvent {
+  message ExtraEntry {
+    optional string key = 1;
+    optional string value = 2;
+  }
+  message ExperimentsEntry {
+    optional string key = 1;
+    optional bool value = 2;
+  }
+  optional string event_name = 1;
+  repeated AnalyticsEvent.ExtraEntry extra = 2;
+  repeated AnalyticsEvent.ExperimentsEntry experiments = 3;
+  optional exa.codeium_common_pb.RuntimeEnvironment runtime_environment = 4;
+  optional int64 client_timestamp_ms = 5;
+}
+
+message RecordAnalyticsEventRequest {
+  message ExtraEntry {
+    optional string key = 1;
+    optional string value = 2;
+  }
+  message ExperimentsEntry {
+    optional string key = 1;
+    optional bool value = 2;
+  }
+  optional string event_name = 1;
+  optional exa.codeium_common_pb.Metadata metadata = 2;
+  repeated RecordAnalyticsEventRequest.ExtraEntry extra = 3;
+  repeated RecordAnalyticsEventRequest.ExperimentsEntry experiments = 4;
+  optional exa.codeium_common_pb.RuntimeEnvironment runtime_environment = 5;
+  repeated AnalyticsEvent events = 6;
+  repeated string enabled_labs_features = 7;
+}
+
+message RecordAnalyticsEventResponse {
+}
+
+message RecordErrorRequest {
+  optional exa.codeium_common_pb.ErrorTrace error_trace = 1;
+  optional bool should_upload_immediately = 2;
+}
+
+message RecordErrorResponse {
+}
+
+message RecordObservabilityDataRequest {
+  message ExtraEntry {
+    optional string key = 1;
+    optional string value = 2;
+  }
+  message SensitiveDataEntry {
+    optional string key = 1;
+    optional string value = 2;
+  }
+  optional string datatype = 1;
+  repeated RecordObservabilityDataRequest.ExtraEntry extra = 2;
+  repeated RecordObservabilityDataRequest.SensitiveDataEntry sensitive_data = 3;
+}
+
+message RecordObservabilityDataResponse {
+}
+
+message GetTermsOfServiceRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+}
+
+message GetTermsOfServiceResponse {
+  optional string terms_of_service_text = 1;
+  optional string version = 2;
+}
+
+message AcceptTermsOfServiceRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+  optional string version = 2;
+}
+
+message AcceptTermsOfServiceResponse {
+}
+
+message DumpFlightRecorderRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+  optional string trace_file_path = 2;
+}
+
+message DumpFlightRecorderResponse {
+}
+
+message DumpPprofRequest {
+  optional exa.codeium_common_pb.Metadata metadata = 1;
+  optional string heap_file_path = 2;
+  optional string goroutine_file_path = 3;
+  optional string mutex_file_path = 4;
+}
+
+message DumpPprofResponse {
+}
+
+message OAuthTokenInfo {
+  optional string access_token = 1;
+  optional string token_type = 2;
+  optional string refresh_token = 3;
+  optional google.protobuf.Timestamp expiry = 4;
+  optional bool is_gcp_tos = 6;
+  optional bool enable_business_login = 7;
+}
+
+message SaveOAuthTokenInfoRequest {
+  optional OAuthTokenInfo token_info = 1;
+}
+
+message SaveOAuthTokenInfoResponse {
+}
+
+message RemoveOAuthTokenInfoRequest {
+}
+
+message RemoveOAuthTokenInfoResponse {
+}
+
+message LoadReplayConversationRequest {
+  optional string workspace_name = 1;
+  optional string user = 2;
+  optional string cascade_id = 3;
+}
+
+message LoadReplayConversationResponse {
+}
+
+message ListPagesRequest {
+}
+
+message ListPagesResponse {
+  repeated exa.codeium_common_pb.BrowserPageMetadata pages = 1;
+}
+
+message BrowserValidateCascadeOrCancelOverlayRequest {
+  optional string cascade_id = 1;
+}
+
+message BrowserValidateCascadeOrCancelOverlayResponse {
+}
+
+message SmartFocusConversationRequest {
+  optional string cascade_id = 1;
+}
+
+message SmartFocusConversationResponse {
+}
+
+message OpenUrlRequest {
+  optional string url = 1;
+}
+
+message OpenUrlResponse {
+}
+
+message FocusUserPageRequest {
+  optional string page_id = 1;
+}
+
+message FocusUserPageResponse {
+}
+
+message AddToBrowserWhitelistRequest {
+  optional string hostname = 1;
+  repeated string hostnames = 2;
+}
+
+message AddToBrowserWhitelistResponse {
+}
+
+message CaptureConsoleLogsRequest {
+  optional string page_id = 1;
+}
+
+message CaptureConsoleLogsResponse {
+  optional exa.codeium_common_pb.ConsoleLogScopeItem console_logs = 1;
+}
+
+message StartScreenRecordingRequest {
+  optional string cascade_id = 1;
+  optional bool onboarded = 2;
+}
+
+message StartScreenRecordingResponse {
+}
+
+message SaveScreenRecordingRequest {
+  optional bytes video_data = 1;
+  optional string filename = 2;
+  optional string cascade_id = 3;
+}
+
+message SaveScreenRecordingResponse {
+  optional string file_path = 1;
+}
+
+message GetBrowserWhitelistFilePathRequest {
+}
+
+message GetBrowserWhitelistFilePathResponse {
+  optional string path = 1;
+}
+
+message GetAllBrowserWhitelistedUrlsRequest {
+}
+
+message GetAllBrowserWhitelistedUrlsResponse {
+  repeated string whitelisted_urls = 1;
+}
+
+message CaptureScreenshotRequest {
+  optional string page_id = 1;
+}
+
+message CaptureScreenshotResponse {
+  optional exa.codeium_common_pb.ImageData screenshot = 2;
+  optional exa.codeium_common_pb.Media media_screenshot = 3;
+}
+
+message SmartOpenBrowserRequest {
+  optional string url = 1;
+  optional bool is_onboarded = 2;
+}
+
+message SmartOpenBrowserResponse {
+}
+
+message SimulateSegFaultRequest {
+}
+
+message SimulateSegFaultResponse {
+}
+
+message HandleScreenRecordingRequest {
+  optional string cascade_id = 1;
+}
+
+message HandleScreenRecordingResponse {
+  optional bytes video_data = 1;
+}
+
+message PatchStats {
+  optional int32 num_files_changed = 1;
+  optional int32 num_line_additions = 2;
+  optional int32 num_line_deletions = 3;
+}
+
+message GetRevisionArtifactRequest {
+  oneof _base_commit {
+    string base_commit = 2;
+  }
+  optional string repo_path_uri = 1;
+}
+
+message GetRevisionArtifactResponse {
+  optional PatchStats stats = 1;
+  optional string patch = 2;
+}
+
+message GetModelResponseRequest {
+  optional string prompt = 1;
+  optional exa.codeium_common_pb.Model model = 2;
+}
+
+message GetModelResponseResponse {
+  optional string response = 1;
+}
+
+message GetAgentScriptsRequest {
+  oneof _active_profile {
+    string active_profile = 2;
+  }
+  repeated string workspace_uris = 1;
+}
+
+message GetAgentScriptsResponse {
+  repeated exa.cortex_pb.AgentScriptItem agent_scripts = 1;
+  repeated exa.cortex_pb.AgentCustomization agent_customizations = 2;
+}
+
+message SaveAgentScriptCommandSpecRequest {
+  optional string name = 1;
+  optional bool save_to_workspace = 2;
+  optional bool overwrite = 3;
+  optional exa.cortex_pb.AgentScriptCommandSpec command_spec = 4;
+}
+
+message SaveAgentScriptCommandSpecResponse {
+  optional bool created = 1;
+  optional exa.cortex_pb.AgentScriptItem agent_script = 2;
+}
+
+message ListCustomizationPathsByFileRequest {
+  optional exa.codeium_common_pb.RefreshCustomizationType type = 1;
+  optional bool is_global = 2;
+}
+
+message ListCustomizationPathsByFileResponse {
+  message PathsFilesEntry {
+    optional string key = 1;
+    optional CustomizationPathsList value = 2;
+  }
+  repeated ListCustomizationPathsByFileResponse.PathsFilesEntry paths_files = 1;
+}
+
+message CustomizationPathsList {
+  repeated string paths = 1;
+}
+
+message UpdateCustomizationPathsFileRequest {
+  optional string file_path = 1;
+  repeated string paths = 2;
+  optional CustomizationPathsOperation operation = 3;
+}
+
+message UpdateCustomizationPathsFileResponse {
+}
+
+message UpdateCustomizationRequest {
+  oneof customization {
+    exa.cortex_pb.AgentScriptItem agent = 3;
+    exa.cortex_pb.PluginItem plugin = 4;
+  }
+  optional string path = 1;
+  optional CustomizationPathsOperation operation = 2;
+}
+
+message UpdateCustomizationResponse {
+}
+
+message GetAllPluginsRequest {
+  oneof _active_profile {
+    string active_profile = 2;
+  }
+  repeated string workspace_uris = 1;
+}
+
+message PluginSidecar {
+  optional string sidecar_id = 1;
+  optional exa.cortex_pb.SidecarConfig config = 2;
+}
+
+message Plugin {
+  optional string name = 1;
+  optional string path = 2;
+  optional bool is_global = 3;
+  repeated exa.cortex_pb.WorkflowSpec skills = 4;
+  repeated exa.cortex_pb.AgentCustomization agents = 5;
+  repeated exa.cortex_pb.McpServerSpec mcp_servers = 6;
+  repeated exa.cortex_pb.CortexMemory rules = 7;
+  optional string hooks_json = 8;
+  optional bool disabled = 9;
+  optional string description = 10;
+  optional string readme = 11;
+  optional string logo = 12;
+  repeated PluginSidecar sidecars = 13;
+  optional exa.cortex_pb.MarketplaceInstall installed_from = 14;
+  optional exa.config_pb.PluginUserConfig user_config = 15;
+  optional string version = 16;
+  repeated string suggested_prompts = 17;
+  optional string display_name = 18;
+  optional bool is_builtin = 19;
+  optional bool force_disabled = 20;
+  optional string disabled_reason = 21;
+  optional bool auth_required = 22;
+  optional string authorize_uri = 23;
+  optional bool is_authenticated = 24;
+}
+
+message GetAllPluginsResponse {
+  repeated Plugin plugins = 1;
+}
+
+message SubscribeToPluginsRequest {
+  repeated string workspace_uris = 1;
+}
+
+message SubscribeToPluginsResponse {
+  repeated Plugin plugins = 1;
+}
+
+message GetPluginRequest {
+  optional string plugin_id = 1;
+}
+
+message GetPluginResponse {
+  optional Plugin plugin = 1;
+}
+
+message GetBuildWithGooglePluginsRequest {
+}
+
+message GetBuildWithGooglePluginsResponse {
+  repeated google.internal.cloud.code.v1internal.BuildWithGooglePlugin plugins = 1;
+}
+
+message DownloadBuildWithGooglePluginRequest {
+  optional string plugin_id = 1;
+}
+
+message DownloadBuildWithGooglePluginResponse {
+  optional bool success = 1;
+  optional string message = 2;
+}
+
+message DeletePluginRequest {
+  optional string plugin_id = 1;
+}
+
+message DeletePluginResponse {
+  optional bool success = 1;
+  optional string message = 2;
+}
+
+message PluginAuthProvider {
+  optional string plugin = 1;
+  optional string provider = 2;
+  optional string type = 3;
+  repeated string domains = 4;
+  repeated string scopes = 5;
+  optional string storage_key = 6;
+  optional bool connected = 7;
+  optional string identity = 8;
+  optional bool needs_auth = 9;
+  optional string needs_auth_reason = 10;
+  repeated PluginAuthAccount accounts = 11;
+  optional bool sign_in_pending = 12;
+}
+
+message PluginAuthAccount {
+  optional string account_id = 1;
+  optional string alias = 2;
+  optional string identity = 3;
+  optional bool needs_auth = 4;
+  optional string needs_auth_reason = 5;
+}
+
+message ListPluginAuthProvidersRequest {
+}
+
+message ListPluginAuthProvidersResponse {
+  repeated PluginAuthProvider providers = 1;
+}
+
+message SignInPluginAuthProviderRequest {
+  optional string plugin = 1;
+  optional string provider = 2;
+  optional string secret = 3;
+  optional string account_id = 4;
+  optional bool add_account = 5;
+}
+
+message SignInPluginAuthProviderResponse {
+  optional bool connected = 1;
+  optional string account_id = 2;
+}
+
+message SignOutPluginAuthProviderRequest {
+  optional string plugin = 1;
+  optional string provider = 2;
+  optional string account_id = 3;
+}
+
+message SignOutPluginAuthProviderResponse {
+}
+
+message StartPluginAuthSignInRequest {
+  optional string plugin = 1;
+  optional string provider = 2;
+  optional string account_id = 3;
+  optional bool add_account = 4;
+}
+
+message StartPluginAuthSignInResponse {
+  optional string auth_url = 1;
+  optional string account_id = 2;
+}
+
+message DeleteSkillRequest {
+  optional string skill_id = 1;
+}
+
+message DeleteSkillResponse {
+  optional bool success = 1;
+  optional string message = 2;
+}
+
+message Google3Source {
+  optional string depot_path = 1;
+}
+
+message ArchiveSource {
+  optional string url = 1;
+  optional string sha256 = 2;
+}
+
+message CustomizationSource {
+  oneof source {
+    Google3Source google3 = 1;
+    ArchiveSource archive = 2;
+  }
+}
+
+message PluginFacet {
+}
+
+message SkillFacet {
+}
+
+message MarketplaceCustomization {
+  oneof kind {
+    PluginFacet plugin = 6;
+    SkillFacet skill = 8;
+  }
+  optional string marketplace = 1;
+  optional string id = 2;
+  optional string display_name = 3;
+  optional string description = 4;
+  optional CustomizationSource source = 5;
+  optional string logo = 7;
+  optional string version = 9;
+}
+
+message MarketplaceBundle {
+  oneof _repository {
+    string repository = 6;
+  }
+  optional string marketplace = 1;
+  optional string id = 2;
+  optional string display_name = 3;
+  optional string description = 4;
+  optional string logo = 5;
+  repeated string member_ids = 7;
+  optional int32 member_count = 8;
+}
+
+message GetMarketplaceBundlesRequest {
+  repeated string ids = 1;
+}
+
+message GetMarketplaceBundlesResponse {
+  repeated MarketplaceBundle bundles = 1;
+  repeated MarketplaceCustomization customizations = 2;
+}
+
+message SearchMarketplaceRequest {
+  optional string query = 1;
+  optional string group_id = 2;
+  optional string page_token = 3;
+}
+
+message ResultGroup {
+  optional string id = 1;
+  optional string display_name = 2;
+  optional string description = 3;
+  repeated string member_ids = 4;
+  optional string next_page_token = 5;
+}
+
+message PluginPromotionShelf {
+  optional string id = 1;
+  optional string display_name = 2;
+  optional string description = 3;
+  repeated string plugin_depot_paths = 4;
+  optional int32 position = 5;
+  repeated string customization_ids = 6;
+}
+
+message PluginPromotions {
+  repeated PluginPromotionShelf shelves = 1;
+}
+
+message BundlePromotionShelf {
+  repeated string bundle_paths = 1;
+}
+
+message BundlePromotions {
+  repeated BundlePromotionShelf shelves = 1;
+}
+
+message BannedPluginEntry {
+  optional string marketplace = 1;
+  optional string id = 2;
+  optional string reason = 3;
+  optional string version_regex = 4;
+}
+
+message PluginKillSwitchConfig {
+  repeated BannedPluginEntry banned_plugins = 1;
+}
+
+message SearchMarketplaceResponse {
+  repeated MarketplaceCustomization customizations = 1;
+  optional string next_page_token = 2;
+  repeated ResultGroup groups = 3;
+}
+
+message GetMarketplaceCustomizationRequest {
+  optional string id = 1;
+  optional bool include_preview = 2;
+}
+
+message GetMarketplaceCustomizationResponse {
+  oneof preview {
+    Plugin plugin = 2;
+    SkillPreview skill = 3;
+  }
+  optional MarketplaceCustomization customization = 1;
+}
+
+message SkillPreview {
+  optional string skill_md = 1;
+}
+
+message InstallCustomizationRequest {
+  optional string id = 2;
+}
+
+message InstallCustomizationResponse {
+  optional bool success = 1;
+  optional string message = 2;
+  optional string install_dir = 3;
+}
+
+message GetTokenBaseRequest {
+  oneof _active_profile {
+    string active_profile = 3;
+  }
+  optional exa.cortex_pb.CascadeConfig cascade_config = 1;
+  repeated string workspace_uris = 2;
+}
+
+message GetTokenBaseResponse {
+  optional exa.cortex_pb.TokenBreakdown customization_token_base = 3;
+  optional int32 remaining_budget = 4;
+  optional int32 customization_budget = 5;
+  optional exa.cortex_pb.TokenBreakdown truncated_customization_token_base = 6;
+  optional int32 rules_budget = 7;
+  optional int32 remaining_rules_budget = 8;
+  optional exa.cortex_pb.TokenBreakdown token_base = 1;
+  optional int32 max_token_base = 2;
+}
+
+message RunCommandRequest {
+  optional string command = 1;
+  repeated string args = 2;
+  optional string cwd = 3;
+  optional int64 timeout_ms = 4;
+}
+
+message RunCommandResponse {
+  optional string stdout = 1;
+  optional string stderr = 2;
+  optional int32 exit_code = 3;
+  optional bool timed_out = 4;
+}
+
+message ValidateTerminalSetupScriptRequest {
+  optional string setup_command = 1;
+  optional string cwd = 2;
+}
+
+message ValidateTerminalSetupScriptResponse {
+  optional int32 exit_code = 1;
+  optional bytes output = 2;
+}
+
+message JetboxWriteStateRequest {
+  optional jetbox_state_pb.State state = 1;
+  optional jetbox_state_pb.JetboxAppState app_state = 2;
+  optional exa.config_pb.UserConfig user_config = 3;
+}
+
+message JetboxWriteStateResponse {
+}
+
+message JetboxSubscribeToStateRequest {
+}
+
+message JetboxSubscribeToStateResponse {
+  optional jetbox_state_pb.State state = 1;
+  optional jetbox_state_pb.JetboxAppState app_state = 2;
+  optional exa.config_pb.UserConfig user_config = 3;
+}
+
+message JetboxReadAppStateRequest {
+}
+
+message JetboxReadAppStateResponse {
+}
+
+message JetboxReadUserConfigRequest {
+}
+
+message JetboxReadUserConfigResponse {
+}
+
+message JetboxWriteSummaryRequest {
+  optional string cascade_id = 1;
+  optional exa.jetski_cortex_pb.CascadeTrajectorySummary summary = 2;
+}
+
+message JetboxWriteSummaryResponse {
+}
+
+message JetboxDeleteSummaryRequest {
+  optional string cascade_id = 1;
+}
+
+message JetboxDeleteSummaryResponse {
+}
+
+message JetboxSubscribeToSummariesRequest {
+  optional bool cloud = 1;
+}
+
+message JetboxSubscribeToSummariesResponse {
+  message UpdatesEntry {
+    optional string key = 1;
+    optional exa.jetski_cortex_pb.CascadeTrajectorySummary value = 2;
+  }
+  repeated JetboxSubscribeToSummariesResponse.UpdatesEntry updates = 1;
+  repeated string deletes = 2;
+}
+
+message GcertStatus {
+  optional bool valid = 1;
+  optional string error = 2;
+  optional google.protobuf.Timestamp expires_at = 3;
+}
+
+message OAuthStatus {
+  optional bool valid = 1;
+  optional string error = 2;
+}
+
+message JetboxSubscribeToGcertStateRequest {
+}
+
+message JetboxSubscribeToGcertStateResponse {
+  optional GcertStatus gcert_status = 1;
+}
+
+message JetboxSubscribeToOAuthStateRequest {
+}
+
+message JetboxSubscribeToOAuthStateResponse {
+  optional OAuthStatus oauth_status = 1;
+}
+
+message SearchFilesRequest {
+  optional string query = 1;
+  optional string workspace_uri = 2;
+  optional int32 max_results = 3;
+  optional bool include_directories = 4;
+  optional uint64 cancel_token = 5;
+}
+
+message SearchFilesResponse {
+  repeated exa.codeium_common_pb.PathScopeItem results = 1;
+}
+
+message SearchCodeRequest {
+  optional string query = 1;
+  optional string workspace_uri = 2;
+  optional int32 max_results = 3;
+  optional int32 lines_context = 4;
+  optional uint64 cancel_token = 5;
+  optional bool is_regex = 6;
+  optional CaseSensitivity case_sensitivity = 7;
+  optional bool whole_word = 8;
+  repeated string target_paths = 9;
+  repeated string include_globs = 10;
+  repeated string exclude_globs = 11;
+  optional int32 max_columns = 13;
+  optional string file_pattern = 14;
+  optional bool raw_query = 15;
+}
+
+message SearchCodeResponse {
+  repeated SearchCodeResult results = 1;
+}
+
+message StreamSearchCodeResponse {
+  optional SearchCodeResult result = 1;
+}
+
+message SearchCodeResult {
+  message WorkspaceUrisToRelativePathsEntry {
+    optional string key = 1;
+    optional string value = 2;
+  }
+  optional string absolute_uri = 1;
+  repeated SearchCodeResult.WorkspaceUrisToRelativePathsEntry workspace_uris_to_relative_paths = 2;
+  optional int32 line_number = 3;
+  optional string snippet = 4;
+  optional int32 match_start_col = 5;
+  optional int32 match_end_col = 6;
+  repeated string context_before = 7;
+  repeated string context_after = 8;
+}
+
+message SearchConversationsRequest {
+  optional string query = 1;
+  optional int32 limit = 2;
+}
+
+message StringMatchRange {
+  optional int32 start_offset = 1;
+  optional int32 end_offset_exclusive = 2;
+}
+
+message ConversationSearchResult {
+  oneof _matched_step_index {
+    int32 matched_step_index = 11;
+  }
+  optional string cascade_id = 1;
+  optional string title = 2;
+  optional string workspace_name = 3;
+  optional string snippet = 4;
+  optional google.protobuf.Timestamp last_modified_time = 5;
+  optional bool needs_attention = 6;
+  repeated StringMatchRange title_match_ranges = 7;
+  repeated StringMatchRange snippet_match_ranges = 8;
+  optional MatchSource match_source = 9;
+  optional bool archived = 10;
+}
+
+message SearchConversationsResponse {
+  repeated ConversationSearchResult results = 1;
+  optional bool index_stale = 2;
+}
+
+message GenerateSkillInstallationCLRequest {
+  repeated string skill_paths = 1;
+  optional string ldap = 2;
+}
+
+message GenerateSkillInstallationCLResponse {
+  optional int64 cl_number = 1;
+  optional string cl_url = 2;
+}
+
+message SearchMarketplaceCustomizationsRequest {
+  optional string query = 1;
+  optional int32 page_size = 2;
+  repeated string extension_types = 3;
+}
+
+message SearchMarketplaceCustomizationsResponse {
+  repeated exa.cortex_pb.WorkflowSpec extensions = 1;
+  optional bool has_more = 2;
+}
+
+message GetAgentTeamMetadataRequest {
+  optional string project_dir_uri = 1;
+}
+
+message AgentInstance {
+  optional string name = 1;
+  optional string log_file_path = 2;
+  optional string latest_trajectory_id = 3;
+  optional string latest_cascade_id = 4;
+  optional google.protobuf.Timestamp last_step_updated_at = 5;
+  optional string description = 6;
+}
+
+message AgentTeamTask {
+  optional string id = 1;
+  optional bool is_completed = 2;
+  optional string task_file_uri = 3;
+}
+
+message GetAgentTeamMetadataResponse {
+  repeated AgentInstance agents = 1;
+  repeated AgentTeamTask tasks = 2;
+}
+
+message GetCodeFrequencyForRepoRequest {
+  optional string repo_uri = 1;
+  optional string branch = 2;
+  optional int32 minutes_per_bucket = 3;
+}
+
+message CodeFrequencyRecord {
+  optional int32 num_commits = 1;
+  optional int32 lines_added = 2;
+  optional int32 lines_deleted = 3;
+  optional google.protobuf.Timestamp record_start_time = 4;
+  optional google.protobuf.Timestamp record_end_time = 5;
+}
+
+message GetCodeFrequencyForRepoResponse {
+  repeated CodeFrequencyRecord code_frequency = 1;
+}
+
+message ForkConversationRequest {
+  oneof _reference_type {
+    exa.cortex_pb.CortexTrajectoryReferenceType reference_type = 8;
+  }
+  optional string source_cascade_id = 1;
+  optional int32 fork_at_step_index = 2;
+  optional ForkTarget target_fork_workspace = 3;
+  repeated string source_workspace_uris = 4;
+  repeated exa.codeium_common_pb.TextOrScopeItem items = 5;
+  repeated exa.codeium_common_pb.Media media = 6;
+  optional exa.cortex_pb.AgentScriptItem agent_script_override = 7;
+}
+
+message ForkConversationResponse {
+  optional string new_cascade_id = 1;
+  optional string new_workspace_uri = 2;
+  optional string new_workspace_name = 3;
+  optional int32 forked_at_step_index = 4;
+  optional string new_project_id = 5;
+  optional string new_environment_id = 6;
+  repeated string warnings = 7;
+}
+
+message SendAgentMessageRequest {
+  oneof _display_title {
+    string display_title = 5;
+  }
+  optional string content = 1;
+  optional string recipient = 2;
+  optional string sender_id = 3;
+  optional exa.cortex_pb.SourceMetadata source_metadata = 4;
+}
+
+message SendAgentMessageResponse {
+}
+
+message DeleteAgentMessageRequest {
+  optional string message_id = 1;
+  optional string recipient = 2;
+}
+
+message DeleteAgentMessageResponse {
+}
+
+message RecordSidecarEventRequest {
+  optional string sidecar_id = 1;
+  optional exa.cortex_pb.SidecarEventPayload payload = 2;
+  optional string error = 3;
+}
+
+message RecordSidecarEventResponse {
+}
+
+message GetSidecarsRequest {
+}
+
+message GetSidecarsResponse {
+  repeated exa.cortex_pb.SidecarStatusInfo sidecars = 1;
+}
+
+message SubscribeToSidecarsRequest {
+}
+
+message SubscribeToSidecarsResponse {
+  repeated exa.cortex_pb.SidecarStatusInfo sidecars = 1;
+}
+
+message GetSidecarEventsRequest {
+  optional string sidecar_id = 1;
+}
+
+message GetSidecarEventsResponse {
+  repeated exa.cortex_pb.SidecarEvent events = 1;
+}
+
+message GetSidecarLogsRequest {
+  optional string sidecar_id = 1;
+  optional int32 tail_lines = 2;
+  optional string log_filename = 3;
+}
+
+message GetSidecarLogsResponse {
+  optional string logs = 1;
+}
+
+message ListSidecarLogFilesRequest {
+  optional string sidecar_id = 1;
+}
+
+message ListSidecarLogFilesResponse {
+  repeated string log_filenames = 1;
+}
+
+message ManageSidecarRequest {
+  message ArgumentValuesEntry {
+    optional string key = 1;
+    optional string value = 2;
+  }
+  optional string sidecar_id = 1;
+  optional SidecarAction action = 2;
+  optional exa.cortex_pb.SidecarConfig config = 3;
+  optional string project_id = 4;
+  optional bool all_projects = 5;
+  repeated ManageSidecarRequest.ArgumentValuesEntry argument_values = 6;
+}
+
+message ResolveSidecarConfigRequest {
+  message ArgumentValuesEntry {
+    optional string key = 1;
+    optional string value = 2;
+  }
+  optional string sidecar_id = 1;
+  repeated ResolveSidecarConfigRequest.ArgumentValuesEntry argument_values = 2;
+}
+
+message ResolveSidecarConfigResponse {
+  optional exa.cortex_pb.SidecarConfig resolved_config = 1;
+}
+
+message ManageSidecarResponse {
+}
+
+message StartAudioTranscriptionRequest {
+  optional string mime_type = 1;
+  optional string model = 2;
+  optional string pre_cursor_text = 3;
+  optional string post_cursor_text = 4;
+  optional string cascade_id = 5;
+  optional bool continuous = 6;
+}
+
+message StreamAudioTranscriptionResponse {
+  oneof message {
+    AudioStreamReady ready = 1;
+    TranscriptionUpdate transcription = 2;
+    AudioStreamComplete complete = 3;
+  }
+}
+
+message AudioStreamReady {
+  optional string session_id = 1;
+}
+
+message TranscriptionUpdate {
+  optional string text = 1;
+  optional bool is_final = 2;
+}
+
+message AudioStreamComplete {
+}
+
+message SendAudioChunkRequest {
+  optional string session_id = 1;
+  optional bytes data = 2;
+  optional uint32 sequence_number = 3;
+}
+
+message SendAudioChunkResponse {
+}
+
+message EndAudioSessionRequest {
+  optional string session_id = 1;
+}
+
+message EndAudioSessionResponse {
+}
+
+message StartNarrationRequest {
+  optional string user_text = 1;
+}
+
+message StreamNarrationResponse {
+  oneof message {
+    NarrationReady ready = 1;
+    NarrationAudioChunk audio = 2;
+    NarrationComplete complete = 3;
+  }
+}
+
+message NarrationReady {
+  optional string session_id = 1;
+}
+
+message NarrationAudioChunk {
+  optional bytes data = 1;
+  optional string mime_type = 2;
+}
+
+message NarrationComplete {
+}
+
+message SendNarrationTurnRequest {
+  optional string session_id = 1;
+  optional string text = 2;
+  optional string role = 3;
+  optional bool turn_complete = 4;
+}
+
+message SendNarrationTurnResponse {
+}
+
+message EndNarrationRequest {
+  optional string session_id = 1;
+}
+
+message EndNarrationResponse {
+}
+
+message GetInputCompletionRequest {
+  optional string completion_id = 1;
+  optional string cascade_id = 4;
+  optional string content = 2;
+  optional int32 cursor = 3;
+}
+
+message GetInputCompletionResponse {
+  optional string completion_id = 1;
+  optional int32 start_offset = 2;
+  optional int32 end_offset = 3;
+  optional string replacement = 4;
+}
+
+message SendInputCompletionFeedbackRequest {
+  optional string completion_id = 1;
+  optional CompletionFeedback feedback = 2;
+  optional int64 duration_ms = 3;
+  optional string output_text_id = 4;
+}
+
+message SendInputCompletionFeedbackResponse {
+}
+
+message GetKnowledgeItemsRequest {
+}
+
+message KnowledgeItem {
+  optional string dir_name = 1;
+  optional string dir_uri = 2;
+  optional string metadata_uri = 3;
+  optional string metadata_contents = 4;
+  repeated string artifact_source_uris = 5;
+}
+
+message GetKnowledgeItemsResponse {
+  repeated KnowledgeItem items = 1;
+}
+
+message CreateProjectRequest {
+  optional exa.project_pb.Project project = 1;
+}
+
+message CreateProjectResponse {
+}
+
+message CogWorkspaceOptions {
+  oneof _repo_name {
+    string repo_name = 1;
+  }
+  oneof _branch_name {
+    string branch_name = 2;
+  }
+}
+
+message CreateMagicProjectRequest {
+  oneof _vcs_type {
+    exa.vcs_pb.VcsType vcs_type = 4;
+  }
+  oneof _cog_options {
+    CogWorkspaceOptions cog_options = 5;
+  }
+  repeated exa.codeium_common_pb.TextOrScopeItem items = 1;
+  repeated exa.codeium_common_pb.Media media = 2;
+  optional string project_id = 3;
+}
+
+message CreateMagicProjectResponse {
+  optional string project_id = 1;
+}
+
+message UpdateProjectRequest {
+  optional exa.project_pb.Project project = 1;
+}
+
+message UpdateProjectResponse {
+}
+
+message DeleteProjectRequest {
+  optional string id = 1;
+}
+
+message DeleteProjectResponse {
+}
+
+message ProjectUpdatesStreamRequest {
+}
+
+message ProjectUpdatesStreamResponse {
+  oneof update {
+    ProjectList project_list = 1;
+    string project_updated_id = 2;
+  }
+}
+
+message ProjectList {
+  repeated string project_ids = 1;
+}
+
+message ReadProjectRequest {
+  optional string id = 1;
+}
+
+message ReadProjectResponse {
+  optional exa.project_pb.Project project = 1;
+  optional bool not_found_on_disk = 2;
+  optional string error_message = 3;
+}
+
+message ReadProjectsRequest {
+  repeated string ids = 1;
+}
+
+message ReadProjectsResponse {
+  message ErrorMessagesEntry {
+    optional string key = 1;
+    optional string value = 2;
+  }
+  repeated exa.project_pb.Project projects = 1;
+  repeated string not_found_ids = 2;
+  repeated string failed_ids = 3;
+  repeated ReadProjectsResponse.ErrorMessagesEntry error_messages = 4;
+}
+
+message GenerateEnvironmentNameRequest {
+  repeated exa.codeium_common_pb.TextOrScopeItem items = 1;
+  repeated exa.codeium_common_pb.Media media = 2;
+  repeated string existing_names = 3;
+}
+
+message GenerateEnvironmentNameResponse {
+  optional string name = 1;
+}
+
+message AddEnvironmentToProjectRequest {
+  optional string project_id = 1;
+  optional exa.project_pb.Environment environment = 2;
+}
+
+message AddEnvironmentToProjectResponse {
+}
+
+message GetAuthStatusRequest {
+}
+
+message TosErrorInfo {
+  optional string message = 1;
+  optional string appeal_url = 2;
+  optional string appeal_link_text = 3;
+}
+
+message IneligibleInfo {
+  optional string reason = 1;
+  optional string verification_url = 2;
+}
+
+message VerificationRequired {
+  optional string verification_url = 1;
+}
+
+message HeadlessAuthRequired {
+  optional string auth_url = 1;
+}
+
+message GeneralError {
+  optional string reason = 1;
+}
+
+message ProjectRequiredInfo {
+}
+
+message AuthResult {
+  enum AuthMode {
+    AUTH_MODE_UNSPECIFIED = 0;
+    AUTH_MODE_PERSONAL_CONSUMER = 1;
+    AUTH_MODE_BUSINESS_LICENSED_ENTERPRISE = 2;
+    AUTH_MODE_BUSINESS_AGENT_PLATFORM_PAYGO = 3;
+    AUTH_MODE_GEMINI_API_KEY = 4;
+    AUTH_MODE_ENTERPRISE_GATEWAY = 5;
+  }
+  oneof failure_details {
+    IneligibleInfo ineligible = 3;
+    VerificationRequired verification_required = 4;
+    TosErrorInfo tos_violation = 5;
+    GeneralError general_error = 6;
+    ProjectRequiredInfo project_required = 7;
+    HeadlessAuthRequired headless_auth_required = 9;
+    LicenseRequiredInfo license_required = 13;
+  }
+  optional bool has_valid_auth = 1;
+  optional string ui_message = 2;
+  optional bool is_gcp_tos = 10;
+  optional string project_id = 11;
+  optional string location = 12;
+  repeated string granted_scopes = 8;
+  optional string wif_provider = 14;
+  optional AuthResult.AuthMode auth_mode = 15;
+}
+
+message GetAuthStatusResponse {
+  optional AuthResult auth_result = 1;
+}
+
+message LoginWithBrowserRequest {
+  optional bool is_gcp_tos = 1;
+  repeated string additional_scopes = 2;
+}
+
+message LoginWithBrowserResponse {
+  optional AuthResult auth_result = 1;
+}
+
+message WifLoginInfo {
+  oneof _email {
+    string email = 2;
+  }
+  optional string provider_name = 1;
+}
+
+message LoginRequest {
+  oneof _wif_login_info {
+    WifLoginInfo wif_login_info = 4;
+  }
+  optional bool is_gcp_tos = 1;
+  repeated string additional_scopes = 2;
+  optional bool enable_business_login = 3;
+}
+
+message LoginResponse {
+  optional AuthResult auth_result = 1;
+}
+
+message AuthLogoutRequest {
+}
+
+message AuthLogoutResponse {
+}
+
+message HasAuthTokenRequest {
+}
+
+message HasAuthTokenResponse {
+  optional bool has_token = 1;
+  optional bool is_gcp_tos = 2;
+  optional string project_id = 3;
+  optional string location = 4;
+  optional string wif_provider = 5;
+}
+
+message ResolveFolderRequest {
+  optional string folder_uri = 1;
+}
+
+message ResolveFolderResponse {
+  optional exa.project_pb.FolderType resource_type = 1;
+  optional exa.vcs_pb.VcsType vcs_type = 2;
+}
+
+message ValidateProjectRequest {
+  optional string project_id = 2;
+  optional string location = 3;
+}
+
+message ValidateProjectResponse {
+  optional AuthResult auth_result = 1;
+}
+
+message GetGrantedScopesRequest {
+  optional bool is_gcp_tos = 1;
+}
+
+message GetGrantedScopesResponse {
+  repeated string scopes = 1;
+}
+
+message ResolveWorkspaceUrlPreviewRequest {
+  oneof identifier {
+    string url = 1;
+    string document_id = 2;
+  }
+}
+
+message ResolveWorkspaceUrlPreviewResponse {
+  optional string title = 1;
+  optional WorkspaceResourceType resource_type = 2;
+}
+
+message SearchDriveFilesRequest {
+  optional string query = 1;
+  optional int32 page_size = 2;
+}
+
+message DriveFileResult {
+  optional string file_id = 1;
+  optional string name = 2;
+  optional string url = 3;
+  optional string mime_type = 4;
+  optional WorkspaceResourceType resource_type = 5;
+}
+
+message SearchDriveFilesResponse {
+  repeated DriveFileResult files = 1;
+}
+
+message GetChangelistStatusRequest {
+  repeated int64 cl_numbers = 1;
+  optional bool include_content = 2;
+}
+
+message ChangelistStatus {
+  optional int64 cl_number = 1;
+  optional string title = 2;
+  optional ChangelistReviewState review_state = 3;
+  optional int32 lgtms_count = 4;
+  optional int32 unresolved_comment_count = 5;
+  optional string description = 6;
+}
+
+message GetChangelistStatusResponse {
+  repeated ChangelistStatus statuses = 1;
+}
+
+message GetWorkspaceChangelistsRequest {
+  repeated string workspace_uris = 1;
+}
+
+message WorkspaceChangelists {
+  optional string workspace_uri = 1;
+  repeated ChangelistStatus changelists = 2;
+}
+
+message GetWorkspaceChangelistsResponse {
+  repeated WorkspaceChangelists workspaces = 1;
+}
+
+message GetStandaloneDirRequest {
+}
+
+message GetStandaloneDirResponse {
+  optional string standalone_dir = 1;
+}
+
+message GetDefaultProjectDirRequest {
+}
+
+message GetDefaultProjectDirResponse {
+  optional string default_project_dir_uri = 1;
+}
+
+message CreateScratchProjectFolderRequest {
+  optional string name = 1;
+}
+
+message CreateScratchProjectFolderResponse {
+  optional string folder_uri = 1;
+  optional bool is_git_repo = 2;
+  optional string error_message = 3;
+}
+
+message SetupJetskiChatRequest {
+  optional string display_name = 1;
+  optional string avatar_url = 2;
+  optional string version_info = 3;
+}
+
+message SetupJetskiChatResponse {
+  optional SetupChatState state = 1;
+  optional string message = 2;
+  optional string oauth_url = 3;
+}
+
+message GetVersionControlStateRequest {
+  oneof _workspace_path {
+    string workspace_path = 1;
+  }
+}
+
+message GetVersionControlStateResponse {
+  optional exa.vcs_pb.VcsWorkspaceState state = 1;
+}
+
+message CreateTerminalRequest {
+  optional string workspace_uri = 1;
+  optional string conversation_id = 2;
+  optional string project_id = 3;
+  optional string split_from_terminal_id = 4;
+}
+
+message CreateTerminalResponse {
+  optional TerminalInfo terminal = 1;
+}
+
+message TerminalSize {
+  optional int32 cols = 1;
+  optional int32 rows = 2;
+}
+
+message StreamTerminalOutputRequest {
+  optional string terminal_id = 1;
+}
+
+message StreamTerminalOutputResponse {
+  oneof event {
+    bytes output = 1;
+    int32 exit_code = 2;
+    string title = 3;
+    string cwd = 4;
+  }
+}
+
+message SendTerminalInputRequest {
+  oneof action {
+    bytes input = 2;
+    TerminalSize resize = 3;
+  }
+  optional string terminal_id = 1;
+  optional string input_stream_id = 4;
+  optional int64 input_offset = 5;
+}
+
+message SendTerminalInputResponse {
+  optional int64 acked_offset = 1;
+}
+
+message CloseTerminalRequest {
+  optional string terminal_id = 1;
+  optional bool force = 2;
+}
+
+message CloseTerminalResponse {
+}
+
+message ListTerminalsRequest {
+  optional string conversation_id = 1;
+  optional string project_id = 2;
+  optional string workspace_uri = 3;
+}
+
+message ListTerminalsResponse {
+  repeated TerminalInfo terminals = 1;
+}
+
+message TerminalInfo {
+  optional string terminal_id = 1;
+  optional int32 pid = 2;
+  optional string title = 3;
+  optional string conversation_id = 4;
+  optional string project_id = 5;
+  optional string cwd = 6;
+  optional string split_group_id = 7;
+  optional string workspace_uri = 8;
+  optional google.protobuf.Timestamp created_at = 9;
+}
+
+message WatchVersionControlStateRequest {
+  optional string workspace_uri = 1;
+}
+
+message WatchVersionControlStateResponse {
+  optional exa.vcs_pb.VcsWorkspaceState state = 1;
+}
+
+message GetVersionControlFileContentRequest {
+  oneof source {
+    string commit_id = 2;
+    bool staged = 3;
+  }
+  optional string uri = 1;
+}
+
+message GetVersionControlFileContentResponse {
+  optional bytes content = 1;
+}
+
+message GetCommitDetailsRequest {
+  optional string workspace_uri = 1;
+  optional string commit_id = 2;
+}
+
+message GetCommitDetailsResponse {
+  repeated exa.vcs_pb.VcsFileChange changed_files = 1;
+  repeated string parent_commit_ids = 2;
+}
+
+message CheckoutCommitRequest {
+  optional string workspace_uri = 1;
+  optional string commit_id = 2;
+  optional CheckoutMode mode = 3;
+}
+
+message CheckoutCommitResponse {
+}
+
+message DiscardFileChangesRequest {
+  optional string workspace_uri = 1;
+  repeated string uris = 2;
+}
+
+message DiscardFileChangesResponse {
+}
+
+message FigSyncRequest {
+  optional string workspace_uri = 1;
+}
+
+message FigSyncResponse {
+}
+
+message FigCommitRequest {
+  optional string workspace_uri = 1;
+  optional string message = 2;
+}
+
+message FigCommitResponse {
+  oneof _commit_id {
+    string commit_id = 1;
+  }
+}
+
+message FigAmendRequest {
+  oneof _message {
+    string message = 2;
+  }
+  optional string workspace_uri = 1;
+}
+
+message FigAmendResponse {
+  oneof _commit_id {
+    string commit_id = 1;
+  }
+}
+
+message FigUploadRequest {
+  oneof _commit_id {
+    string commit_id = 2;
+  }
+  optional string workspace_uri = 1;
+}
+
+message FigUploadResponse {
+  repeated string cl_numbers = 1;
+}
+
+message JjSyncRequest {
+  optional string workspace_uri = 1;
+}
+
+message JjSyncResponse {
+}
+
+message JjCommitRequest {
+  optional string workspace_uri = 1;
+  optional string message = 2;
+}
+
+message JjCommitResponse {
+  oneof _commit_id {
+    string commit_id = 1;
+  }
+}
+
+message JjSquashRequest {
+  oneof _message {
+    string message = 2;
+  }
+  optional string workspace_uri = 1;
+}
+
+message JjSquashResponse {
+  oneof _commit_id {
+    string commit_id = 1;
+  }
+}
+
+message JjUploadRequest {
+  oneof _revset {
+    string revset = 2;
+  }
+  optional string workspace_uri = 1;
+}
+
+message JjUploadResponse {
+  repeated string cl_numbers = 1;
+}
+
+message JjAbandonRequest {
+  optional string workspace_uri = 1;
+  optional string commit_id = 2;
+}
+
+message JjAbandonResponse {
+}
+
+message CogSyncRequest {
+  oneof _repo_path {
+    string repo_path = 2;
+  }
+  oneof _target {
+    string target = 3;
+  }
+  optional string workspace_uri = 1;
+}
+
+message CogSyncResponse {
+}
+
+message CogCommitRequest {
+  oneof _repo_path {
+    string repo_path = 3;
+  }
+  optional string workspace_uri = 1;
+  optional string message = 2;
+}
+
+message CogCommitResponse {
+  oneof _commit_id {
+    string commit_id = 1;
+  }
+}
+
+message CogUploadRequest {
+  oneof _repo_path {
+    string repo_path = 2;
+  }
+  optional string workspace_uri = 1;
+  optional string commit_id = 3;
+}
+
+message CogUploadResponse {
+  oneof _cl_number {
+    string cl_number = 1;
+  }
+}
+
+message CogSquashRequest {
+  oneof _repo_path {
+    string repo_path = 2;
+  }
+  optional string workspace_uri = 1;
+  optional string commit_id = 3;
+  optional string commit_message = 4;
+  optional CogSquashMode mode = 5;
+}
+
+message CogSquashResponse {
+}
+
+message RepoSyncRequest {
+  oneof _repo_path {
+    string repo_path = 2;
+  }
+  oneof _target {
+    string target = 3;
+  }
+  optional string workspace_uri = 1;
+}
+
+message RepoSyncResponse {
+}
+
+message RepoCommitRequest {
+  optional string workspace_uri = 1;
+  optional string message = 2;
+  optional string repo_path = 3;
+}
+
+message RepoCommitResponse {
+  oneof _commit_id {
+    string commit_id = 1;
+  }
+}
+
+message RepoAmendRequest {
+  oneof _message {
+    string message = 2;
+  }
+  optional string workspace_uri = 1;
+  optional string repo_path = 3;
+}
+
+message RepoAmendResponse {
+  oneof _commit_id {
+    string commit_id = 1;
+  }
+}
+
+message RepoUploadRequest {
+  oneof _commit_id {
+    string commit_id = 3;
+  }
+  optional string workspace_uri = 1;
+  optional string repo_path = 2;
+}
+
+message RepoUploadResponse {
+  oneof _change_id {
+    string change_id = 1;
+  }
+}
+
+message ListProfilesRequest {
+  repeated string workspace_uris = 1;
+}
+
+message ProfileItem {
+  optional string name = 1;
+  optional string description = 2;
+  optional string path = 3;
+  optional exa.cortex_pb.ProfileConfig config = 4;
+  optional bool is_default = 5;
+}
+
+message ListProfilesResponse {
+  repeated ProfileItem profiles = 1;
+}
+
+message GitStageRequest {
+  optional string workspace_uri = 1;
+  repeated string uris = 2;
+}
+
+message GitStageResponse {
+}
+
+message GitUnstageRequest {
+  optional string workspace_uri = 1;
+  repeated string uris = 2;
+}
+
+message GitUnstageResponse {
+}
+
+message GitCommitRequest {
+  optional string workspace_uri = 1;
+  optional string message = 2;
+  optional bool amend = 3;
+}
+
+message GitCommitResponse {
+  oneof _commit_id {
+    string commit_id = 1;
+  }
+}
+
+message GitDiscardRequest {
+  optional string workspace_uri = 1;
+  repeated string uris = 2;
+  optional bool unstaged_only = 3;
+}
+
+message GitDiscardResponse {
+}
+
+message GitPushRequest {
+  optional string workspace_uri = 1;
+}
+
+message GitPushResponse {
+  optional string review_url = 1;
+}
+
+message FetchAdminControlsRequest {
+}
+
+message FetchAdminControlsResponse {
+  enum JavascriptExecutionPolicy {
+    JAVASCRIPT_EXECUTION_POLICY_UNSPECIFIED = 0;
+    JAVASCRIPT_EXECUTION_POLICY_DISABLED = 1;
+    JAVASCRIPT_EXECUTION_POLICY_REQUEST_REVIEW = 2;
+    JAVASCRIPT_EXECUTION_POLICY_NOT_ENFORCED = 3;
+  }
+  message AgentControls {
+    enum FileAccessPolicy {
+      FILE_ACCESS_POLICY_UNSPECIFIED = 0;
+      FILE_ACCESS_POLICY_DENY = 1;
+      FILE_ACCESS_POLICY_ALWAYS_ASK = 2;
+      FILE_ACCESS_POLICY_NOT_ENFORCED = 3;
+    }
+    enum TerminalCommandAutoExecutionPolicy {
+      TERMINAL_COMMAND_AUTO_EXECUTION_POLICY_UNSPECIFIED = 0;
+      TERMINAL_COMMAND_AUTO_EXECUTION_POLICY_REQUIRE_REVIEW = 1;
+      TERMINAL_COMMAND_AUTO_EXECUTION_POLICY_PROCEED_IN_SANDBOX = 2;
+      TERMINAL_COMMAND_AUTO_EXECUTION_POLICY_NOT_ENFORCED = 3;
+    }
+    optional bool sandbox_mode_enabled = 1;
+    optional FetchAdminControlsResponse.AgentControls.FileAccessPolicy outside_workspace_file_access_policy = 2;
+    optional FetchAdminControlsResponse.AgentControls.TerminalCommandAutoExecutionPolicy terminal_command_auto_execution_policy = 3;
+  }
+  message BrowserControls {
+    optional bool browser_enabled = 1;
+    optional FetchAdminControlsResponse.JavascriptExecutionPolicy javascript_execution_policy = 2;
+    repeated string actuation_allowed_urls = 3;
+  }
+  message McpControls {
+    optional bool mcp_enabled = 1;
+    optional google.protobuf.Struct mcp_allowlist = 2;
+  }
+  message FeatureControls {
+    message MultiagentControls {
+      optional bool boost_command_disabled = 1;
+      optional bool teamwork_preview_command_disabled = 2;
+    }
+    optional FetchAdminControlsResponse.FeatureControls.MultiagentControls multiagent_controls = 1;
+  }
+  optional bool admin_controls_applicable = 1;
+  optional FetchAdminControlsResponse.AgentControls agent_controls = 2;
+  optional FetchAdminControlsResponse.BrowserControls browser_controls = 3;
+  optional FetchAdminControlsResponse.McpControls mcp_controls = 4;
+  optional FetchAdminControlsResponse.FeatureControls feature_controls = 5;
+}
+
+message ListGobReposRequest {
+  optional string query = 1;
+  optional int32 max_results = 2;
+}
+
+message ListGobReposResponse {
+  repeated string repos = 1;
+}
+
+message ListLicensesRequest {
+}
+
+message ListLicensesResponse {
+  repeated License licenses = 1;
+  optional string data_sharing_disclaimer = 2;
+}
+
+message License {
+  optional string user_tier = 1;
+  optional string tier_display_name = 2;
+  optional string project_id = 3;
+  optional string location = 4;
+}
+
+message SelectLicenseRequest {
+  optional string user_tier = 1;
+  optional string project_id = 2;
+  optional string location = 3;
+  optional string tier_display_name = 4;
+}
+
+message SelectLicenseResponse {
+  optional AuthResult auth_result = 1;
+}
+
+message SelfAssignLicenseRequest {
+  optional string project_id = 1;
+  optional string location = 2;
+}
+
+message SelfAssignLicenseResponse {
+  optional License license = 1;
+  optional bool assigned = 2;
+  optional string error_message = 3;
+  optional string data_sharing_disclaimer = 4;
+}
+
+message LicenseRequiredInfo {
+}
+
+message GetHoverRequest {
+  optional string file_uri = 1;
+  optional int32 line = 2;
+  optional int32 column = 3;
+}
+
+message GetHoverResponse {
+  oneof _range {
+    exa.codeium_common_pb.Range range = 2;
+  }
+  optional string contents = 1;
+}
+
+message ApplyUpdateRequest {
+}
+
+message ApplyUpdateResponse {
+  optional bool notified_host = 1;
+}
+
+message GetUpdateStatusRequest {
+}
+
+message GetUpdateStatusResponse {
+  optional exa.host_bridge_pb.UpdateStatus status = 1;
+}
+
+service LanguageServerService {
+  rpc ProvideCompletionFeedback(ProvideCompletionFeedbackRequest) returns (ProvideCompletionFeedbackResponse);
+  rpc Heartbeat(HeartbeatRequest) returns (HeartbeatResponse);
+  rpc GetRemoteControlInfo(GetRemoteControlInfoRequest) returns (GetRemoteControlInfoResponse);
+  rpc GetStatus(GetStatusRequest) returns (GetStatusResponse);
+  rpc GetCommandModelConfigs(GetCommandModelConfigsRequest) returns (GetCommandModelConfigsResponse);
+  rpc GetCascadeModelConfigs(GetCascadeModelConfigsRequest) returns (GetCascadeModelConfigsResponse);
+  rpc GetStandaloneDir(GetStandaloneDirRequest) returns (GetStandaloneDirResponse);
+  rpc RecordEvent(RecordEventRequest) returns (RecordEventResponse);
+  rpc RecordSidecarEvent(RecordSidecarEventRequest) returns (RecordSidecarEventResponse);
+  rpc GetSidecars(GetSidecarsRequest) returns (GetSidecarsResponse);
+  rpc SubscribeToSidecars(SubscribeToSidecarsRequest) returns (stream SubscribeToSidecarsResponse);
+  rpc GetSidecarEvents(GetSidecarEventsRequest) returns (GetSidecarEventsResponse);
+  rpc GetSidecarLogs(GetSidecarLogsRequest) returns (stream GetSidecarLogsResponse);
+  rpc ListSidecarLogFiles(ListSidecarLogFilesRequest) returns (ListSidecarLogFilesResponse);
+  rpc ManageSidecar(ManageSidecarRequest) returns (ManageSidecarResponse);
+  rpc ResolveSidecarConfig(ResolveSidecarConfigRequest) returns (ResolveSidecarConfigResponse);
+  rpc RegisterGdmUser(RegisterGdmUserRequest) returns (RegisterGdmUserResponse);
+  rpc MigrateApiKey(MigrateApiKeyRequest) returns (MigrateApiKeyResponse);
+  rpc WellSupportedLanguages(WellSupportedLanguagesRequest) returns (WellSupportedLanguagesResponse);
+  rpc RecordSearchDocOpen(RecordSearchDocOpenRequest) returns (RecordSearchDocOpenResponse);
+  rpc RecordSearchResultsView(RecordSearchResultsViewRequest) returns (RecordSearchResultsViewResponse);
+  rpc HandleStreamingCommand(HandleStreamingCommandRequest) returns (stream HandleStreamingCommandResponse);
+  rpc GetMcpServerTemplates(GetMcpServerTemplatesRequest) returns (GetMcpServerTemplatesResponse);
+  rpc AddTrackedWorkspace(AddTrackedWorkspaceRequest) returns (AddTrackedWorkspaceResponse);
+  rpc RemoveTrackedWorkspace(RemoveTrackedWorkspaceRequest) returns (RemoveTrackedWorkspaceResponse);
+  rpc SmartFocusConversation(SmartFocusConversationRequest) returns (SmartFocusConversationResponse);
+  rpc StatUri(StatUriRequest) returns (StatUriResponse);
+  rpc ReadFile(ReadFileRequest) returns (ReadFileResponse);
+  rpc CheckDevToolsActivePort(CheckDevToolsActivePortRequest) returns (CheckDevToolsActivePortResponse);
+  rpc WriteFile(WriteFileRequest) returns (WriteFileResponse);
+  rpc CreateDebugBundle(CreateDebugBundleRequest) returns (CreateDebugBundleResponse);
+  rpc UploadToDrive(UploadToDriveRequest) returns (UploadToDriveResponse);
+  rpc ReadDir(ReadDirRequest) returns (ReadDirResponse);
+  rpc DeleteFileOrDirectory(DeleteFileOrDirectoryRequest) returns (DeleteFileOrDirectoryResponse);
+  rpc CreateDirectory(CreateDirectoryRequest) returns (CreateDirectoryResponse);
+  rpc WatchDirectory(WatchDirectoryRequest) returns (stream WatchDirectoryResponse);
+  rpc GetKnowledgeItems(GetKnowledgeItemsRequest) returns (GetKnowledgeItemsResponse);
+  rpc SetBrowserOpenConversation(SetBrowserOpenConversationRequest) returns (SetBrowserOpenConversationResponse);
+  rpc GetBrowserOpenConversation(GetBrowserOpenConversationRequest) returns (GetBrowserOpenConversationResponse);
+  rpc RefreshContextForIdeAction(RefreshContextForIdeActionRequest) returns (RefreshContextForIdeActionResponse);
+  rpc GetMatchingContextScopeItems(GetMatchingContextScopeItemsRequest) returns (GetMatchingContextScopeItemsResponse);
+  rpc RecordChatFeedback(RecordChatFeedbackRequest) returns (RecordChatFeedbackResponse);
+  rpc RecordChatPanelSession(RecordChatPanelSessionRequest) returns (RecordChatPanelSessionResponse);
+  rpc ShouldEnableUnleash(ShouldEnableUnleashRequest) returns (ShouldEnableUnleashResponse);
+  rpc GetWorkspaceEditState(GetWorkspaceEditStateRequest) returns (GetWorkspaceEditStateResponse);
+  rpc GetRepoInfos(GetRepoInfosRequest) returns (GetRepoInfosResponse);
+  rpc ListGobRepos(ListGobReposRequest) returns (ListGobReposResponse);
+  rpc GetWorkspaceInfos(GetWorkspaceInfosRequest) returns (GetWorkspaceInfosResponse);
+  rpc GetLocalUserInfo(GetLocalUserInfoRequest) returns (GetLocalUserInfoResponse);
+  rpc ResolveWorkspaceUrlPreview(ResolveWorkspaceUrlPreviewRequest) returns (ResolveWorkspaceUrlPreviewResponse);
+  rpc SearchDriveFiles(SearchDriveFilesRequest) returns (SearchDriveFilesResponse);
+  rpc GetChangelistStatus(GetChangelistStatusRequest) returns (GetChangelistStatusResponse);
+  rpc GetWorkspaceChangelists(GetWorkspaceChangelistsRequest) returns (GetWorkspaceChangelistsResponse);
+  rpc CreateWorktree(CreateWorktreeRequest) returns (CreateWorktreeResponse);
+  rpc DeleteWorktree(DeleteWorktreeRequest) returns (DeleteWorktreeResponse);
+  rpc CheckoutWorktree(CheckoutWorktreeRequest) returns (CheckoutWorktreeResponse);
+  rpc GetWorktreeDiff(GetWorktreeDiffRequest) returns (GetWorktreeDiffResponse);
+  rpc GetBattleWorktreeDiff(GetBattleWorktreeDiffRequest) returns (GetBattleWorktreeDiffResponse);
+  rpc CreateCitcWorkspace(CreateCitcWorkspaceRequest) returns (CreateCitcWorkspaceResponse);
+  rpc SetWorkingDirectories(SetWorkingDirectoriesRequest) returns (SetWorkingDirectoriesResponse);
+  rpc GetWorkingDirectories(GetWorkingDirectoriesRequest) returns (GetWorkingDirectoriesResponse);
+  rpc GetJJWorktrees(GetJJWorktreesRequest) returns (GetJJWorktreesResponse);
+  rpc GetRevisionArtifact(GetRevisionArtifactRequest) returns (GetRevisionArtifactResponse);
+  rpc GetVersionControlState(GetVersionControlStateRequest) returns (GetVersionControlStateResponse);
+  rpc WatchVersionControlState(WatchVersionControlStateRequest) returns (stream WatchVersionControlStateResponse);
+  rpc GetVersionControlFileContent(GetVersionControlFileContentRequest) returns (GetVersionControlFileContentResponse);
+  rpc GetCommitDetails(GetCommitDetailsRequest) returns (GetCommitDetailsResponse);
+  rpc CheckoutCommit(CheckoutCommitRequest) returns (CheckoutCommitResponse);
+  rpc DiscardFileChanges(DiscardFileChangesRequest) returns (DiscardFileChangesResponse);
+  rpc FigSync(FigSyncRequest) returns (FigSyncResponse);
+  rpc FigCommit(FigCommitRequest) returns (FigCommitResponse);
+  rpc FigAmend(FigAmendRequest) returns (FigAmendResponse);
+  rpc FigUpload(FigUploadRequest) returns (FigUploadResponse);
+  rpc JjSync(JjSyncRequest) returns (JjSyncResponse);
+  rpc JjCommit(JjCommitRequest) returns (JjCommitResponse);
+  rpc JjSquash(JjSquashRequest) returns (JjSquashResponse);
+  rpc JjUpload(JjUploadRequest) returns (JjUploadResponse);
+  rpc JjAbandon(JjAbandonRequest) returns (JjAbandonResponse);
+  rpc CogSync(CogSyncRequest) returns (CogSyncResponse);
+  rpc CogCommit(CogCommitRequest) returns (CogCommitResponse);
+  rpc CogUpload(CogUploadRequest) returns (CogUploadResponse);
+  rpc CogSquash(CogSquashRequest) returns (CogSquashResponse);
+  rpc RepoSync(RepoSyncRequest) returns (RepoSyncResponse);
+  rpc RepoCommit(RepoCommitRequest) returns (RepoCommitResponse);
+  rpc RepoAmend(RepoAmendRequest) returns (RepoAmendResponse);
+  rpc RepoUpload(RepoUploadRequest) returns (RepoUploadResponse);
+  rpc GitStage(GitStageRequest) returns (GitStageResponse);
+  rpc GitUnstage(GitUnstageRequest) returns (GitUnstageResponse);
+  rpc GitCommit(GitCommitRequest) returns (GitCommitResponse);
+  rpc GitDiscard(GitDiscardRequest) returns (GitDiscardResponse);
+  rpc GitPush(GitPushRequest) returns (GitPushResponse);
+  rpc GenerateCommitMessage(GenerateCommitMessageRequest) returns (GenerateCommitMessageResponse);
+  rpc RecordCommitMessageSave(RecordCommitMessageSaveRequest) returns (RecordCommitMessageSaveResponse);
+  rpc UpdatePRForWorktree(UpdatePRForWorktreeRequest) returns (UpdatePRForWorktreeResponse);
+  rpc SendActionToChatPanel(SendActionToChatPanelRequest) returns (SendActionToChatPanelResponse);
+  rpc GetUserSettings(GetUserSettingsRequest) returns (GetUserSettingsResponse);
+  rpc SetUserSettings(SetUserSettingsRequest) returns (SetUserSettingsResponse);
+  rpc FetchUserInfo(FetchUserInfoRequest) returns (FetchUserInfoResponse);
+  rpc SetUserInfo(SetUserInfoRequest) returns (SetUserInfoResponse);
+  rpc GetDebugDiagnostics(GetDebugDiagnosticsRequest) returns (GetDebugDiagnosticsResponse);
+  rpc DumpFlightRecorder(DumpFlightRecorderRequest) returns (DumpFlightRecorderResponse);
+  rpc DumpPprof(DumpPprofRequest) returns (DumpPprofResponse);
+  rpc GetUserAnalyticsSummary(GetUserAnalyticsSummaryRequest) returns (GetUserAnalyticsSummaryResponse);
+  rpc GetUserStatus(GetUserStatusRequest) returns (GetUserStatusResponse);
+  rpc GetProfileData(GetProfileDataRequest) returns (GetProfileDataResponse);
+  rpc GetChangelog(GetChangelogRequest) returns (GetChangelogResponse);
+  rpc SetupUniversitySandbox(SetupUniversitySandboxRequest) returns (SetupUniversitySandboxResponse);
+  rpc Exit(ExitRequest) returns (ExitResponse);
+  rpc Restart(RestartRequest) returns (RestartResponse);
+  rpc ResetOnboarding(ResetOnboardingRequest) returns (ResetOnboardingResponse);
+  rpc SkipOnboarding(SkipOnboardingRequest) returns (SkipOnboardingResponse);
+  rpc GetTermsOfService(GetTermsOfServiceRequest) returns (GetTermsOfServiceResponse);
+  rpc AcceptTermsOfService(AcceptTermsOfServiceRequest) returns (AcceptTermsOfServiceResponse);
+  rpc ListLicenses(ListLicensesRequest) returns (ListLicensesResponse);
+  rpc SelectLicense(SelectLicenseRequest) returns (SelectLicenseResponse);
+  rpc SelfAssignLicense(SelfAssignLicenseRequest) returns (SelfAssignLicenseResponse);
+  rpc GetUserTrajectoryDebug(GetUserTrajectoryDebugRequest) returns (GetUserTrajectoryDebugResponse);
+  rpc GetUserTrajectoryDescriptions(GetUserTrajectoryDescriptionsRequest) returns (GetUserTrajectoryDescriptionsResponse);
+  rpc StreamUserTrajectoryReactiveUpdates(.exa.reactive_component_pb.StreamReactiveUpdatesRequest) returns (stream .exa.reactive_component_pb.StreamReactiveUpdatesResponse);
+  rpc GetCascadeMemories(GetCascadeMemoriesRequest) returns (GetCascadeMemoriesResponse);
+  rpc DeleteCascadeMemory(DeleteCascadeMemoryRequest) returns (DeleteCascadeMemoryResponse);
+  rpc UpdateCascadeMemory(UpdateCascadeMemoryRequest) returns (UpdateCascadeMemoryResponse);
+  rpc GetUserMemories(GetUserMemoriesRequest) returns (GetUserMemoriesResponse);
+  rpc UpdateConversationAnnotations(UpdateConversationAnnotationsRequest) returns (UpdateConversationAnnotationsResponse);
+  rpc StartCascade(StartCascadeRequest) returns (StartCascadeResponse);
+  rpc LoadSharedTrajectory(LoadSharedTrajectoryRequest) returns (LoadSharedTrajectoryResponse);
+  rpc GetSlashCommands(GetSlashCommandsRequest) returns (GetSlashCommandsResponse);
+  rpc StartBattleMode(StartBattleModeRequest) returns (StartBattleModeResponse);
+  rpc GetContribVariants(GetContribVariantsRequest) returns (GetContribVariantsResponse);
+  rpc EndBattleMode(EndBattleModeRequest) returns (EndBattleModeResponse);
+  rpc EliminateBattleModeArm(EliminateBattleModeArmRequest) returns (EliminateBattleModeArmResponse);
+  rpc SetOrVerifyStaticConfig(SetOrVerifyStaticConfigRequest) returns (SetOrVerifyStaticConfigResponse);
+  rpc ForkConversation(ForkConversationRequest) returns (ForkConversationResponse);
+  rpc CancelCascadeInvocation(CancelCascadeInvocationRequest) returns (CancelCascadeInvocationResponse);
+  rpc ForceStopCascadeTree(ForceStopCascadeTreeRequest) returns (ForceStopCascadeTreeResponse);
+  rpc CancelCascadeSteps(CancelCascadeStepsRequest) returns (CancelCascadeStepsResponse);
+  rpc SendStepsToBackground(SendStepsToBackgroundRequest) returns (SendStepsToBackgroundResponse);
+  rpc SkipBrowserSubagent(SkipBrowserSubagentRequest) returns (SkipBrowserSubagentResponse);
+  rpc GetCascadeModelConfigData(GetCascadeModelConfigDataRequest) returns (.exa.codeium_common_pb.CascadeModelConfigData);
+  rpc SendUserCascadeMessage(SendUserCascadeMessageRequest) returns (SendUserCascadeMessageResponse);
+  rpc DetectBattleModeAutoTrigger(DetectBattleModeAutoTriggerRequest) returns (DetectBattleModeAutoTriggerResponse);
+  rpc SignalExecutableIdle(SignalExecutableIdleRequest) returns (SignalExecutableIdleResponse);
+  rpc WaitForConversationFullyIdle(WaitForConversationFullyIdleRequest) returns (WaitForConversationFullyIdleResponse);
+  rpc SendAllQueuedMessages(SendAllQueuedMessagesRequest) returns (SendAllQueuedMessagesResponse);
+  rpc DeleteQueuedUserInputStep(DeleteQueuedUserInputStepRequest) returns (DeleteQueuedUserInputStepResponse);
+  rpc RevertToCascadeStep(RevertToCascadeStepRequest) returns (RevertToCascadeStepResponse);
+  rpc GetRevertPreview(GetRevertPreviewRequest) returns (GetRevertPreviewResponse);
+  rpc RecordUserStepSnapshot(RecordUserStepSnapshotRequest) returns (RecordUserStepSnapshotResponse);
+  rpc GetAllCascadeTrajectories(GetAllCascadeTrajectoriesRequest) returns (GetAllCascadeTrajectoriesResponse);
+  rpc HandleCascadeUserInteraction(HandleCascadeUserInteractionRequest) returns (HandleCascadeUserInteractionResponse);
+  rpc AcknowledgeCascadeCodeEdit(AcknowledgeCascadeCodeEditRequest) returns (AcknowledgeCascadeCodeEditResponse);
+  rpc AcknowledgeCodeActionStep(AcknowledgeCodeActionStepRequest) returns (AcknowledgeCodeActionStepResponse);
+  rpc GetCodeValidationStates(GetCodeValidationStatesRequest) returns (GetCodeValidationStatesResponse);
+  rpc DeleteCascadeTrajectory(DeleteCascadeTrajectoryRequest) returns (DeleteCascadeTrajectoryResponse);
+  rpc GetConversationMetadata(GetConversationMetadataRequest) returns (GetConversationMetadataResponse);
+  rpc GetTurnDiff(GetTurnDiffRequest) returns (GetTurnDiffResponse);
+  rpc GetTrajectoryFileDiffs(GetTrajectoryFileDiffsRequest) returns (GetTrajectoryFileDiffsResponse);
+  rpc GetCodeActionDiff(GetCodeActionDiffRequest) returns (GetCodeActionDiffResponse);
+  rpc InitializeCascadePanelState(InitializeCascadePanelStateRequest) returns (InitializeCascadePanelStateResponse);
+  rpc StreamCascadePanelReactiveUpdates(.exa.reactive_component_pb.StreamReactiveUpdatesRequest) returns (stream .exa.reactive_component_pb.StreamReactiveUpdatesResponse);
+  rpc StreamCascadeReactiveUpdates(.exa.reactive_component_pb.StreamReactiveUpdatesRequest) returns (stream .exa.reactive_component_pb.StreamReactiveUpdatesResponse);
+  rpc StreamCascadeSummariesReactiveUpdates(.exa.reactive_component_pb.StreamReactiveUpdatesRequest) returns (stream .exa.reactive_component_pb.StreamReactiveUpdatesResponse);
+  rpc StreamAgentStateUpdates(.exa.jetski_cortex_pb.StreamAgentStateUpdatesRequest) returns (stream .exa.jetski_cortex_pb.StreamAgentStateUpdatesResponse);
+  rpc RequestAgentStatePageUpdate(.exa.jetski_cortex_pb.AgentStatePageUpdateRequest) returns (.exa.jetski_cortex_pb.AgentStatePageUpdateResponse);
+  rpc ForceBackgroundResearchRefresh(ForceBackgroundResearchRefreshRequest) returns (ForceBackgroundResearchRefreshResponse);
+  rpc ResolveOutstandingSteps(ResolveOutstandingStepsRequest) returns (ResolveOutstandingStepsResponse);
+  rpc RefreshMcpServers(RefreshMcpServersRequest) returns (RefreshMcpServersResponse);
+  rpc ToggleMcpServer(ToggleMcpServerRequest) returns (ToggleMcpServerResponse);
+  rpc GetMcpServerStates(GetMcpServerStatesRequest) returns (GetMcpServerStatesResponse);
+  rpc SubscribeToMcpServerStates(SubscribeToMcpServerStatesRequest) returns (stream SubscribeToMcpServerStatesResponse);
+  rpc CompleteMcpOAuth(CompleteMcpOAuthRequest) returns (CompleteMcpOAuthResponse);
+  rpc DisconnectMcpOAuth(DisconnectMcpOAuthRequest) returns (DisconnectMcpOAuthResponse);
+  rpc StreamTerminalShellCommand(stream .exa.codeium_common_pb.TerminalShellCommandStreamChunk) returns (StreamTerminalShellCommandResponse);
+  rpc CreateTerminal(CreateTerminalRequest) returns (CreateTerminalResponse);
+  rpc StreamTerminalOutput(StreamTerminalOutputRequest) returns (stream StreamTerminalOutputResponse);
+  rpc SendTerminalInput(SendTerminalInputRequest) returns (SendTerminalInputResponse);
+  rpc CloseTerminal(CloseTerminalRequest) returns (CloseTerminalResponse);
+  rpc ListTerminals(ListTerminalsRequest) returns (ListTerminalsResponse);
+  rpc GetModelResponse(GetModelResponseRequest) returns (GetModelResponseResponse);
+  rpc SaveMediaAsArtifact(SaveMediaAsArtifactRequest) returns (SaveMediaAsArtifactResponse);
+  rpc DeleteMediaArtifact(DeleteMediaArtifactRequest) returns (DeleteMediaArtifactResponse);
+  rpc GetWebDocsOptions(GetWebDocsOptionsRequest) returns (GetWebDocsOptionsResponse);
+  rpc UpdateDevExperiments(UpdateDevExperimentsRequest) returns (UpdateDevExperimentsResponse);
+  rpc SetBaseExperiments(SetBaseExperimentsRequest) returns (SetBaseExperimentsResponse);
+  rpc GetUnleashData(GetUnleashDataRequest) returns (GetUnleashDataResponse);
+  rpc GetMendelFlags(GetMendelFlagsRequest) returns (GetMendelFlagsResponse);
+  rpc GetModelStatuses(GetModelStatusesRequest) returns (GetModelStatusesResponse);
+  rpc GetAllWorkflows(GetAllWorkflowsRequest) returns (GetAllWorkflowsResponse);
+  rpc GetAllCustomAgentConfigs(GetAllCustomAgentConfigsRequest) returns (GetAllCustomAgentConfigsResponse);
+  rpc CopyBuiltinWorkflowToWorkspace(CopyBuiltinWorkflowToWorkspaceRequest) returns (CopyBuiltinWorkflowToWorkspaceResponse);
+  rpc GetAllRules(GetAllRulesRequest) returns (GetAllRulesResponse);
+  rpc GetAllSkills(GetAllSkillsRequest) returns (GetAllSkillsResponse);
+  rpc GetCustomizationStates(GetCustomizationStatesRequest) returns (GetCustomizationStatesResponse);
+  rpc GetSkillMarketplaceLink(GetSkillMarketplaceLinkRequest) returns (GetSkillMarketplaceLinkResponse);
+  rpc GenerateSkillInstallationCL(GenerateSkillInstallationCLRequest) returns (GenerateSkillInstallationCLResponse);
+  rpc SearchMarketplaceCustomizations(SearchMarketplaceCustomizationsRequest) returns (SearchMarketplaceCustomizationsResponse);
+  rpc ScanSkillsConfigFile(ScanSkillsConfigFileRequest) returns (ScanSkillsConfigFileResponse);
+  rpc ListMcpResources(ListMcpResourcesRequest) returns (ListMcpResourcesResponse);
+  rpc ListMcpPrompts(ListMcpPromptsRequest) returns (ListMcpPromptsResponse);
+  rpc GetMcpPrompt(GetMcpPromptRequest) returns (GetMcpPromptResponse);
+  rpc UpdateEnterpriseExperimentsFromUrl(UpdateEnterpriseExperimentsFromUrlRequest) returns (UpdateEnterpriseExperimentsFromUrlResponse);
+  rpc ImportFromCursor(ImportFromCursorRequest) returns (ImportFromCursorResponse);
+  rpc CreateCustomizationFile(CreateCustomizationFileRequest) returns (CreateCustomizationFileResponse);
+  rpc ListCustomizationPathsByFile(ListCustomizationPathsByFileRequest) returns (ListCustomizationPathsByFileResponse);
+  rpc UpdateCustomizationPathsFile(UpdateCustomizationPathsFileRequest) returns (UpdateCustomizationPathsFileResponse);
+  rpc GetTeamOrganizationalControls(GetTeamOrganizationalControlsRequest) returns (GetTeamOrganizationalControlsResponse);
+  rpc RecordUserGrep(RecordUserGrepRequest) returns (RecordUserGrepResponse);
+  rpc CreateTrajectoryShare(CreateTrajectoryShareRequest) returns (CreateTrajectoryShareResponse);
+  rpc GetCascadeTrajectory(GetCascadeTrajectoryRequest) returns (GetCascadeTrajectoryResponse);
+  rpc GetArtifactSnapshots(GetArtifactSnapshotsRequest) returns (GetArtifactSnapshotsResponse);
+  rpc GetUserTrajectory(GetUserTrajectoryRequest) returns (GetUserTrajectoryResponse);
+  rpc GetCascadeTrajectorySteps(GetCascadeTrajectoryStepsRequest) returns (GetCascadeTrajectoryStepsResponse);
+  rpc GetCascadeTrajectoryGeneratorMetadata(GetCascadeTrajectoryGeneratorMetadataRequest) returns (GetCascadeTrajectoryGeneratorMetadataResponse);
+  rpc GetCascadeTrajectoryExecutorMetadatas(GetCascadeTrajectoryExecutorMetadatasRequest) returns (GetCascadeTrajectoryExecutorMetadatasResponse);
+  rpc GetPatchAndCodeChange(GetPatchAndCodeChangeRequest) returns (GetPatchAndCodeChangeResponse);
+  rpc ConvertTrajectoryToMarkdown(ConvertTrajectoryToMarkdownRequest) returns (ConvertTrajectoryToMarkdownResponse);
+  rpc LoadTrajectory(LoadTrajectoryRequest) returns (LoadTrajectoryResponse);
+  rpc ImportProjectFromUrl(ImportProjectFromUrlRequest) returns (ImportProjectFromUrlResponse);
+  rpc GetAvailableCascadePlugins(GetAvailableCascadePluginsRequest) returns (GetAvailableCascadePluginsResponse);
+  rpc InstallCascadePlugin(InstallCascadePluginRequest) returns (InstallCascadePluginResponse);
+  rpc GetCascadePluginById(GetCascadePluginByIdRequest) returns (GetCascadePluginByIdResponse);
+  rpc GetAllPlugins(GetAllPluginsRequest) returns (GetAllPluginsResponse);
+  rpc SubscribeToPlugins(SubscribeToPluginsRequest) returns (stream SubscribeToPluginsResponse);
+  rpc GetPlugin(GetPluginRequest) returns (GetPluginResponse);
+  rpc ListPluginAuthProviders(ListPluginAuthProvidersRequest) returns (ListPluginAuthProvidersResponse);
+  rpc SignInPluginAuthProvider(SignInPluginAuthProviderRequest) returns (SignInPluginAuthProviderResponse);
+  rpc SignOutPluginAuthProvider(SignOutPluginAuthProviderRequest) returns (SignOutPluginAuthProviderResponse);
+  rpc StartPluginAuthSignIn(StartPluginAuthSignInRequest) returns (StartPluginAuthSignInResponse);
+  rpc GetBuildWithGooglePlugins(GetBuildWithGooglePluginsRequest) returns (GetBuildWithGooglePluginsResponse);
+  rpc DownloadBuildWithGooglePlugin(DownloadBuildWithGooglePluginRequest) returns (DownloadBuildWithGooglePluginResponse);
+  rpc DeletePlugin(DeletePluginRequest) returns (DeletePluginResponse);
+  rpc DeleteSkill(DeleteSkillRequest) returns (DeleteSkillResponse);
+  rpc SearchMarketplace(SearchMarketplaceRequest) returns (SearchMarketplaceResponse);
+  rpc GetMarketplaceCustomization(GetMarketplaceCustomizationRequest) returns (GetMarketplaceCustomizationResponse);
+  rpc GetMarketplaceBundles(GetMarketplaceBundlesRequest) returns (GetMarketplaceBundlesResponse);
+  rpc InstallCustomization(InstallCustomizationRequest) returns (InstallCustomizationResponse);
+  rpc UpdateCustomization(UpdateCustomizationRequest) returns (UpdateCustomizationResponse);
+  rpc GetAgentScripts(GetAgentScriptsRequest) returns (GetAgentScriptsResponse);
+  rpc ListProfiles(ListProfilesRequest) returns (ListProfilesResponse);
+  rpc SaveAgentScriptCommandSpec(SaveAgentScriptCommandSpecRequest) returns (SaveAgentScriptCommandSpecResponse);
+  rpc RecordLints(RecordLintsRequest) returns (RecordLintsResponse);
+  rpc ReplayGroundTruthTrajectory(ReplayGroundTruthTrajectoryRequest) returns (ReplayGroundTruthTrajectoryResponse);
+  rpc LoadReplayConversation(LoadReplayConversationRequest) returns (LoadReplayConversationResponse);
+  rpc RecordInteractiveCascadeFeedback(RecordInteractiveCascadeFeedbackRequest) returns (RecordInteractiveCascadeFeedbackResponse);
+  rpc GetCascadeNuxes(GetCascadeNuxesRequest) returns (GetCascadeNuxesResponse);
+  rpc RegisterInteraction(RegisterInteractionRequest) returns (RegisterInteractionResponse);
+  rpc GetTranscription(GetTranscriptionRequest) returns (GetTranscriptionResponse);
+  rpc StreamAudioTranscription(StartAudioTranscriptionRequest) returns (stream StreamAudioTranscriptionResponse);
+  rpc SendAudioChunk(SendAudioChunkRequest) returns (SendAudioChunkResponse);
+  rpc EndAudioSession(EndAudioSessionRequest) returns (EndAudioSessionResponse);
+  rpc StartNarration(StartNarrationRequest) returns (stream StreamNarrationResponse);
+  rpc SendNarrationTurn(SendNarrationTurnRequest) returns (SendNarrationTurnResponse);
+  rpc EndNarration(EndNarrationRequest) returns (EndNarrationResponse);
+  rpc GetInputCompletion(GetInputCompletionRequest) returns (GetInputCompletionResponse);
+  rpc SendInputCompletionFeedback(SendInputCompletionFeedbackRequest) returns (SendInputCompletionFeedbackResponse);
+  rpc GetStaticExperimentStatus(GetStaticExperimentStatusRequest) returns (GetStaticExperimentStatusResponse);
+  rpc RecordAnalyticsEvent(RecordAnalyticsEventRequest) returns (RecordAnalyticsEventResponse);
+  rpc RecordError(RecordErrorRequest) returns (RecordErrorResponse);
+  rpc RecordObservabilityData(RecordObservabilityDataRequest) returns (RecordObservabilityDataResponse);
+  rpc ListPages(ListPagesRequest) returns (ListPagesResponse);
+  rpc BrowserValidateCascadeOrCancelOverlay(BrowserValidateCascadeOrCancelOverlayRequest) returns (BrowserValidateCascadeOrCancelOverlayResponse);
+  rpc OpenUrl(OpenUrlRequest) returns (OpenUrlResponse);
+  rpc FocusUserPage(FocusUserPageRequest) returns (FocusUserPageResponse);
+  rpc AddToBrowserWhitelist(AddToBrowserWhitelistRequest) returns (AddToBrowserWhitelistResponse);
+  rpc CaptureConsoleLogs(CaptureConsoleLogsRequest) returns (CaptureConsoleLogsResponse);
+  rpc StartScreenRecording(StartScreenRecordingRequest) returns (StartScreenRecordingResponse);
+  rpc SaveScreenRecording(SaveScreenRecordingRequest) returns (SaveScreenRecordingResponse);
+  rpc GetBrowserWhitelistFilePath(GetBrowserWhitelistFilePathRequest) returns (GetBrowserWhitelistFilePathResponse);
+  rpc HandleScreenRecording(HandleScreenRecordingRequest) returns (HandleScreenRecordingResponse);
+  rpc GetAllBrowserWhitelistedUrls(GetAllBrowserWhitelistedUrlsRequest) returns (GetAllBrowserWhitelistedUrlsResponse);
+  rpc CaptureScreenshot(CaptureScreenshotRequest) returns (CaptureScreenshotResponse);
+  rpc SmartOpenBrowser(SmartOpenBrowserRequest) returns (SmartOpenBrowserResponse);
+  rpc SimulateSegFault(SimulateSegFaultRequest) returns (SimulateSegFaultResponse);
+  rpc ReconnectExtensionServer(ReconnectExtensionServerRequest) returns (ReconnectExtensionServerResponse);
+  rpc SetCloudCodeURL(SetCloudCodeURLRequest) returns (SetCloudCodeURLResponse);
+  rpc GetTokenBase(GetTokenBaseRequest) returns (GetTokenBaseResponse);
+  rpc RunCommand(RunCommandRequest) returns (RunCommandResponse);
+  rpc ValidateTerminalSetupScript(ValidateTerminalSetupScriptRequest) returns (ValidateTerminalSetupScriptResponse);
+  rpc JetboxWriteState(JetboxWriteStateRequest) returns (JetboxWriteStateResponse);
+  rpc JetboxSubscribeToState(JetboxSubscribeToStateRequest) returns (stream JetboxSubscribeToStateResponse);
+  rpc JetboxReadAppState(JetboxReadAppStateRequest) returns (JetboxReadAppStateResponse);
+  rpc JetboxReadUserConfig(JetboxReadUserConfigRequest) returns (JetboxReadUserConfigResponse);
+  rpc JetboxWriteSummary(JetboxWriteSummaryRequest) returns (JetboxWriteSummaryResponse);
+  rpc JetboxDeleteSummary(JetboxDeleteSummaryRequest) returns (JetboxDeleteSummaryResponse);
+  rpc JetboxSubscribeToSummaries(JetboxSubscribeToSummariesRequest) returns (stream JetboxSubscribeToSummariesResponse);
+  rpc JetboxSubscribeToGcertState(JetboxSubscribeToGcertStateRequest) returns (stream JetboxSubscribeToGcertStateResponse);
+  rpc JetboxSubscribeToOAuthState(JetboxSubscribeToOAuthStateRequest) returns (stream JetboxSubscribeToOAuthStateResponse);
+  rpc SearchFiles(SearchFilesRequest) returns (SearchFilesResponse);
+  rpc SearchCode(SearchCodeRequest) returns (SearchCodeResponse);
+  rpc StreamSearchCode(SearchCodeRequest) returns (stream StreamSearchCodeResponse);
+  rpc SearchConversations(SearchConversationsRequest) returns (SearchConversationsResponse);
+  rpc GetAgentTeamMetadata(GetAgentTeamMetadataRequest) returns (GetAgentTeamMetadataResponse);
+  rpc GetCodeFrequencyForRepo(GetCodeFrequencyForRepoRequest) returns (GetCodeFrequencyForRepoResponse);
+  rpc SendAgentMessage(SendAgentMessageRequest) returns (SendAgentMessageResponse);
+  rpc DeleteAgentMessage(DeleteAgentMessageRequest) returns (DeleteAgentMessageResponse);
+  rpc GetLoadCodeAssist(GetLoadCodeAssistRequest) returns (GetLoadCodeAssistResponse);
+  rpc GetAvailableModels(GetAvailableModelsRequest) returns (GetAvailableModelsResponse);
+  rpc RetrieveUserQuotaSummary(RetrieveUserQuotaSummaryRequest) returns (RetrieveUserQuotaSummaryResponse);
+  rpc CreateProject(CreateProjectRequest) returns (CreateProjectResponse);
+  rpc CreateMagicProject(CreateMagicProjectRequest) returns (CreateMagicProjectResponse);
+  rpc UpdateProject(UpdateProjectRequest) returns (UpdateProjectResponse);
+  rpc DeleteProject(DeleteProjectRequest) returns (DeleteProjectResponse);
+  rpc GenerateEnvironmentName(GenerateEnvironmentNameRequest) returns (GenerateEnvironmentNameResponse);
+  rpc AddEnvironmentToProject(AddEnvironmentToProjectRequest) returns (AddEnvironmentToProjectResponse);
+  rpc ResolveFolder(ResolveFolderRequest) returns (ResolveFolderResponse);
+  rpc ProjectUpdatesStream(ProjectUpdatesStreamRequest) returns (stream ProjectUpdatesStreamResponse);
+  rpc ReadProject(ReadProjectRequest) returns (ReadProjectResponse);
+  rpc ReadProjects(ReadProjectsRequest) returns (ReadProjectsResponse);
+  rpc GetDefaultProjectDir(GetDefaultProjectDirRequest) returns (GetDefaultProjectDirResponse);
+  rpc GetAuthStatus(GetAuthStatusRequest) returns (GetAuthStatusResponse);
+  rpc LoginWithBrowser(LoginWithBrowserRequest) returns (LoginWithBrowserResponse);
+  rpc Login(LoginRequest) returns (LoginResponse);
+  rpc AuthLogout(AuthLogoutRequest) returns (AuthLogoutResponse);
+  rpc HasAuthToken(HasAuthTokenRequest) returns (HasAuthTokenResponse);
+  rpc ValidateProject(ValidateProjectRequest) returns (ValidateProjectResponse);
+  rpc GetGrantedScopes(GetGrantedScopesRequest) returns (GetGrantedScopesResponse);
+  rpc CreateScratchProjectFolder(CreateScratchProjectFolderRequest) returns (CreateScratchProjectFolderResponse);
+  rpc SetupJetskiChat(SetupJetskiChatRequest) returns (stream SetupJetskiChatResponse);
+  rpc GetServerConfiguration(GetServerConfigurationRequest) returns (GetServerConfigurationResponse);
+  rpc GetCapabilities(GetCapabilitiesRequest) returns (GetCapabilitiesResponse);
+  rpc FetchAdminControls(FetchAdminControlsRequest) returns (FetchAdminControlsResponse);
+  rpc GetHover(GetHoverRequest) returns (GetHoverResponse);
+  rpc ApplyUpdate(ApplyUpdateRequest) returns (ApplyUpdateResponse);
+  rpc GetUpdateStatus(GetUpdateStatusRequest) returns (GetUpdateStatusResponse);
+}
